@@ -10,5 +10,5 @@ guías, laboratorios, bancos de ejercicios, simulacros y tomos completos.
 ## Publicación (GitHub Pages)
 Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 
-## Enlaces
-Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda verlos, las carpetas deben estar compartidas como «Cualquier persona con el enlace · Lector». Solo se enlazan versiones de estudiante.
+## Enlaces y privacidad
+Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda verlos, las carpetas deben estar compartidas como «Cualquier persona con el enlace · Lector». Solo se enlazan versiones de estudiante; los archivos del docente no están compartidos.

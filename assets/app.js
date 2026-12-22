@@ -1,6 +1,11 @@
 (function(){
 "use strict";
-var AREAS={mat:{n:"Matemáticas",d:"Aritmética, álgebra, funciones y trigonometría, con guías y laboratorios por unidad."},est:{n:"Estadística",d:"Datos, gráficos, medidas, conteo y probabilidad, con laboratorios prácticos."},geo:{n:"Geometría",d:"Figuras, medida, transformaciones y cónicas, con banco de ejercicios y simulacro."}};
+var AREAS={
+  mat:{n:"Matemáticas",d:"Aritmética, álgebra, funciones y trigonometría, con guías y laboratorios por unidad.",c:"#0C8C8C"},
+  est:{n:"Estadística",d:"Datos, gráficos, medidas, conteo y probabilidad, con laboratorios prácticos.",c:"#8A4FA3"},
+  geo:{n:"Geometría",d:"Figuras, medida, transformaciones y cónicas, con banco de ejercicios y simulacro.",c:"#3563C9"}
+};
+var KEYS=Object.keys(AREAS);
 var GR=Object.keys(DATA).sort(function(a,b){return a-b});
 var main=document.getElementById("main"),gnav=document.getElementById("gnav");
 var view=function(id){return"https://drive.google.com/file/d/"+id+"/view"};
@@ -11,47 +16,88 @@ function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 function unitsOf(g,a){var e=DATA[g][a];return e.units.concat(e.sims)}
 function countFiles(g,a){var n=0;unitsOf(g,a).forEach(function(u){n+=u.files.length});return n+DATA[g][a].tomos.length}
 var key=function(g,a,u){return"mat:"+g+":"+a+":"+u};
+var uid=function(g,a,u){return key(g,a,(u.sim?"s":"u")+u.n+u.title)};
+
+/* Símbolo de cada tema, según las palabras del título */
+var SYM=[["irracional","π"],["real","ℝ"],["natural","ℕ"],["entero","ℤ"],["fraccion","½"],["decimal","0,5"],["racional","ℚ"],["conjunt","∪"],["logica","∧"],["numeracion","№"],["potenc","x²"],["radic","√"],["divisib|primo|teoria de numeros","÷"],["polinom|algebr","x³"],["ecuac|del problema","x="],["sistema","{ }"],["funci","f(x)"],["sucesion|progres","aₙ"],["limite","lím"],["deriv","f′"],["integr","∫"],["trigon|seno|coseno|radian|razones","sen"],["pitagoras","a²+b²"],["angulo|recta","∠"],["triangulo|cuadrilat|poligon","△"],["circunf|circulo|conica","◯"],["perimetro|area","▭"],["prisma|cilindro|piramide|cono|esfera|vistas|volumen","⬡"],["transformac|simetr","⇄"],["semejanza|tales|congruen","≅"],["geometria analitica","(x,y)"],["probab|azar","P"],["combinat|conteo","n!"],["cuantil|caja","Q"],["dispers|desviac","σ"],["correl|regres|bivariad","r"],["tendencia|media|moda|mediana","x̄"],["frecuenc|tabla","▤"],["grafic|diagrama","▮▮"],["variable|concepto|recolec|muestr","?"],["simulacro|saber","★"],["porcentaje|proporc|razon","%"]];
+function sym(u){if(u.sim)return"★";var t=norm(u.title);for(var i=0;i<SYM.length;i++){if(new RegExp(SYM[i][0]).test(t))return SYM[i][1]}return(u.n<10?"0":"")+u.n}
+
 function nav(cur){gnav.innerHTML=GR.map(function(g){return'<a href="#/grado-'+g+'/mat"'+(cur===g?' aria-current="page"':'')+'>'+g+'.°</a>'}).join("")}
-function btns(f){var o="";if(f.pdf)o+='<a class="btn m" target="_blank" rel="noopener" href="'+view(f.pdf)+'">Abrir PDF</a><a class="btn" target="_blank" rel="noopener" href="'+down(f.pdf)+'">Descargar PDF</a>';if(f.docx)o+='<a class="btn" target="_blank" rel="noopener" href="'+down(f.docx)+'">Word</a>';return o}
+function btns(f){var o="";if(f.pdf)o+='<a class="btn m" target="_blank" rel="noopener" href="'+view(f.pdf)+'">Abrir</a><a class="btn" target="_blank" rel="noopener" href="'+down(f.pdf)+'" title="Descargar PDF">PDF ↓</a>';if(f.docx)o+='<a class="btn" target="_blank" rel="noopener" href="'+down(f.docx)+'" title="Descargar en Word">Word</a>';return o}
+function reveal(root){var els=(root||document).querySelectorAll(".rv");if(!("IntersectionObserver"in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e,i){e.style.transitionDelay=Math.min(i%6,5)*60+"ms";io.observe(e)})}
+
+/* Ilustraciones */
+var HERO='<svg class="art" viewBox="0 0 460 420" role="img" aria-label="Plano cartesiano con una parábola, un triángulo y barras de datos">'+
+'<defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#FFB84D"/><stop offset="1" stop-color="#F2552C"/></linearGradient></defs>'+
+'<g stroke="rgba(255,255,255,.14)" stroke-width="1">'+[60,120,180,240,300,360].map(function(v){return'<path d="M'+v+' 30V390M30 '+v+'H430"/>'}).join("")+'</g>'+
+'<g stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"><path d="M30 300H435M240 25V395"/><path d="M428 294l8 6-8 6M234 32l6-8 6 8" fill="none"/></g>'+
+'<path class="dash" d="M70 60Q240 480 410 60" fill="none" stroke="url(#gp)" stroke-width="5" stroke-linecap="round"/>'+
+'<g fill="#F2552C"><circle cx="240" cy="270" r="7"/><circle cx="155" cy="209" r="6"/><circle cx="325" cy="209" r="6"/></g>'+
+'<path d="M155 209H325" stroke="#F2552C" stroke-width="2" stroke-dasharray="5 5"/>'+
+'<g class="fl"><path d="M300 120l70 100H300z" fill="rgba(76,124,232,.35)" stroke="#9DB8FF" stroke-width="3" stroke-linejoin="round"/><path d="M300 200a20 20 0 0 1 20 20" fill="none" stroke="#FFB84D" stroke-width="3"/><text x="266" y="208" fill="#FFB84D" font-size="15" font-family="serif">90°</text></g>'+
+'<g class="fl fl2" fill="rgba(166,101,194,.55)" stroke="#D9B4EA" stroke-width="2"><rect x="50" y="330" width="22" height="40" rx="3"/><rect x="78" y="305" width="22" height="65" rx="3"/><rect x="106" y="285" width="22" height="85" rx="3"/><rect x="134" y="320" width="22" height="50" rx="3"/></g>'+
+'<g class="fl fl3"><circle cx="395" cy="340" r="34" fill="none" stroke="#5FE0C8" stroke-width="3"/><path d="M395 340l24-24" stroke="#5FE0C8" stroke-width="3"/><circle cx="395" cy="340" r="4" fill="#5FE0C8"/></g>'+
+'<g font-family="Georgia,serif" font-style="italic" fill="#fff" opacity=".85"><text x="40" y="80" font-size="40">π</text><text x="395" y="70" font-size="34">Σ</text><text x="200" y="395" font-size="30">√x</text><text x="345" y="268" font-size="22" fill="#FFB84D">f(x)=x²</text></g></svg>';
+var IL={
+ mat:'<svg class="il" viewBox="0 0 220 160" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 130H200M40 20V140" opacity=".5"/><path d="M40 120C80 120 90 40 120 60S170 30 200 20" stroke="#FFB84D" stroke-width="5"/></g><g fill="#fff"><circle cx="120" cy="60" r="6"/><circle cx="80" cy="95" r="5" opacity=".7"/></g><text x="130" y="110" fill="#fff" font-size="30" font-family="Georgia,serif" font-style="italic" opacity=".9">x² + 2x</text></svg>',
+ est:'<svg class="il" viewBox="0 0 220 160" aria-hidden="true"><g fill="rgba(255,255,255,.28)" stroke="#fff" stroke-width="2.5"><rect x="40" y="90" width="26" height="50" rx="4"/><rect x="74" y="55" width="26" height="85" rx="4"/><rect x="108" y="30" width="26" height="110" rx="4" fill="#FFB84D" stroke="#FFB84D"/><rect x="142" y="70" width="26" height="70" rx="4"/></g><path d="M30 140H190" stroke="#fff" stroke-width="3"/><path d="M40 70l34-28 34-14 34 30" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="108" cy="28" r="5" fill="#F2552C"/></svg>',
+ geo:'<svg class="il" viewBox="0 0 220 160" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M30 130L100 30l60 100z" fill="rgba(255,255,255,.22)"/><circle cx="160" cy="70" r="38" stroke="#FFB84D" stroke-width="4"/><path d="M100 30L160 70" stroke-dasharray="5 5" opacity=".7"/></g><path d="M48 106a26 26 0 0 0 10 24" fill="none" stroke="#FFB84D" stroke-width="3"/><circle cx="100" cy="30" r="5" fill="#F2552C"/></svg>'
+};
+var BOOK='<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><rect x="8" y="6" width="34" height="42" rx="5" fill="#FFB84D"/><rect x="14" y="6" width="28" height="42" rx="3" fill="#fff" opacity=".92"/><path d="M20 16h16M20 23h16M20 30h10" stroke="#0F1B2D" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="42" r="9" fill="#F2552C"/><path d="M36 42l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+var SEARCH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+var ARROW='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
 function home(){
-  nav(null);document.title="Matemáticas, Estadística y Geometría · 6.° a 11.°";
-  var tot=0;GR.forEach(function(g){Object.keys(AREAS).forEach(function(a){tot+=countFiles(g,a)})});
-  var h='<section class="hero"><h1>Matemáticas, Estadística y Geometría</h1><p>Guías, laboratorios, ejercicios y simulacros para los grados 6.° a 11.°. Elige tu grado, estudia por unidades y marca lo que ya terminaste.</p>'+
-  '<input class="search" id="q" type="search" placeholder="Busca un tema: fracciones, Pitágoras, probabilidad…" aria-label="Buscar un tema"><div id="res" class="res" aria-live="polite"></div></section>'+
-  '<div class="areas">'+Object.keys(AREAS).map(function(a){var n=0;GR.forEach(function(g){n+=unitsOf(g,a).length});return'<a class="area" data-a="'+a+'" href="#/grado-6/'+a+'"><h2>'+AREAS[a].n+'</h2><p>'+AREAS[a].d+'</p><b>'+n+'</b><small>unidades y guías</small></a>'}).join("")+'</div>'+
-  '<h2 class="sec">Elige tu grado</h2><div class="grades">'+GR.map(function(g){var c=Object.keys(AREAS).map(function(a){return'<i style="--c:var(--'+a+')" title="'+AREAS[a].n+'"></i>'}).join("");var n=0;Object.keys(AREAS).forEach(function(a){n+=unitsOf(g,a).length});return'<a class="gcard" href="#/grado-'+g+'/mat"><span class="n">'+g+'.°</span><small>'+n+' unidades</small><div class="dots">'+c+'</div></a>'}).join("")+'</div>'+
-  '<h2 class="sec">Cómo estudiar</h2><ol class="steps"><li>Abre la guía de la unidad y resuelve los ejemplos y el taller.</li><li>Practica con el laboratorio o el banco de ejercicios.</li><li>Marca la unidad como terminada y sigue con la siguiente.</li><li>Al final, haz el simulacro y revisa los temas donde fallaste.</li></ol>';
-  main.innerHTML=h;
+  nav(null);document.title="Guías y laboratorios · Matemáticas, Estadística y Geometría · 6.° a 11.°";
+  var tot=0,units=0;GR.forEach(function(g){KEYS.forEach(function(a){tot+=countFiles(g,a);units+=unitsOf(g,a).length})});
+  var h='<section class="hero"><div class="wrap hero-in"><div>'+
+   '<span class="kicker">Material de estudio · 6.° a 11.°</span>'+
+   '<h1>Aprende <em>matemáticas</em>, estadística y geometría paso a paso</h1>'+
+   '<p class="lead">Guías con ejemplos, laboratorios prácticos, bancos de ejercicios y simulacros. Elige tu grado, estudia por unidades y marca lo que ya terminaste.</p>'+
+   '<div class="sbox">'+SEARCH+'<input class="search" id="q" type="search" placeholder="¿Qué tema buscas? Fracciones, Pitágoras, probabilidad…" aria-label="Buscar un tema" autocomplete="off"></div><div id="res" class="res" aria-live="polite"></div>'+
+   '<div class="stats"><div class="stat"><b>'+GR.length+'</b><span>grados</span></div><div class="stat"><b>'+units+'</b><span>unidades y guías</span></div><div class="stat"><b>'+tot+'</b><span>archivos para estudiar</span></div></div>'+
+   '</div><div>'+HERO+'</div></div></section>'+
+  '<div class="wrap"><section class="sec"><div class="sec-h rv"><h2>Tres áreas, un mismo camino</h2><p>Cada área tiene su propio color y su ruta por grado.</p></div><div class="areas">'+
+   KEYS.map(function(a){var n=0;GR.forEach(function(g){n+=unitsOf(g,a).length});return'<a class="area rv" data-a="'+a+'" href="#/grado-6/'+a+'">'+IL[a]+'<h3>'+AREAS[a].n+'</h3><p>'+AREAS[a].d+'</p><div class="go"><span><b>'+n+'</b> unidades</span><span>Entrar '+ARROW+'</span></div></a>'}).join("")+'</div></section>'+
+  '<section class="sec"><div class="sec-h rv"><h2>Elige tu grado</h2><p>Dentro de cada grado encontrarás las tres áreas.</p></div><div class="grades">'+
+   GR.map(function(g){var n=0;KEYS.forEach(function(a){n+=unitsOf(g,a).length});var d=KEYS.map(function(a){return'<i style="--c:'+AREAS[a].c+'"></i>'}).join("");return'<a class="gcard rv" href="#/grado-'+g+'/mat"><span class="n">'+g+'<sup>.°</sup></span><small>'+n+' unidades</small><div class="dots">'+d+'</div></a>'}).join("")+'</div></section>'+
+  '<section class="sec"><div class="sec-h rv"><h2>Cómo estudiar con este material</h2><p>Un método sencillo que funciona.</p></div><ol class="steps">'+
+   ['<b>Lee la guía</b> de la unidad y sigue los ejemplos resueltos.','<b>Practica</b> con el laboratorio o el banco de ejercicios.','<b>Marca la unidad</b> como terminada y pasa a la siguiente.','<b>Haz el simulacro</b> y repasa los temas donde fallaste.'].map(function(s){return'<li class="rv">'+s+'</li>'}).join("")+'</ol></section></div>';
+  main.innerHTML=h;reveal(main);
   var q=document.getElementById("q"),res=document.getElementById("res");
   q.oninput=function(){var t=norm(q.value.trim());res.innerHTML="";if(t.length<2)return;var out=[];
-    GR.forEach(function(g){Object.keys(AREAS).forEach(function(a){unitsOf(g,a).forEach(function(u,i){if(norm(u.title).indexOf(t)>-1||u.files.some(function(f){return norm(f.l).indexOf(t)>-1}))out.push({g:g,a:a,u:u})})})});
+    GR.forEach(function(g){KEYS.forEach(function(a){unitsOf(g,a).forEach(function(u){if(norm(u.title).indexOf(t)>-1)out.push({g:g,a:a,u:u})})})});
     if(!out.length){res.innerHTML='<div class="empty">No encontré temas con «'+esc(q.value)+'».</div>';return}
-    res.innerHTML=out.slice(0,40).map(function(o){return'<div class="hit"><b>'+esc(o.u.title)+'</b><small>'+AREAS[o.a].n+' · '+o.g+'.°</small><a class="btn m" style="--c:var(--'+o.a+')" href="#/grado-'+o.g+'/'+o.a+'">Ir al tema</a></div>'}).join("")};
+    res.innerHTML=out.slice(0,30).map(function(o){return'<div class="hit"><b>'+esc(o.u.title)+'</b><small>'+AREAS[o.a].n+' · '+o.g+'.°</small><a href="#/grado-'+o.g+'/'+o.a+'">Ir al tema</a></div>'}).join("")};
 }
+
 function grade(g,a){
   if(!DATA[g]){location.hash="#/";return}
   if(!AREAS[a])a="mat";
-  nav(g);document.title=g+".° · "+AREAS[a].n+" · Material de estudio";
-  var h='<div class="crumb"><a href="#/">Inicio</a> / '+g+'.°</div><div class="gh"><h1>Grado '+g+'.°</h1></div><div class="tabs" role="tablist">'+Object.keys(AREAS).map(function(k){return'<button class="tab" role="tab" data-a="'+k+'" aria-selected="'+(k===a)+'" type="button" data-go="'+k+'">'+AREAS[k].n+'</button>'}).join("")+'</div><div class="panel" data-a="'+a+'" id="panel"></div>';
+  nav(g);document.title=g+".° · "+AREAS[a].n+" · Guías y laboratorios";
+  var h='<section class="gb" data-a="'+a+'"><div class="wrap gb-in"><div><div class="crumb"><a href="#/">Inicio</a> / Grado '+g+'.°</div><h1><small>'+AREAS[a].n+'</small>Grado '+g+'.°</h1></div><div class="ring" id="ring"></div></div><div class="bignum" aria-hidden="true">'+g+'</div></section>'+
+   '<div class="wrap"><div class="tabs" role="tablist">'+KEYS.map(function(k){return'<button class="tab" role="tab" data-go="'+k+'" aria-selected="'+(k===a)+'" type="button"><i style="--c:'+AREAS[k].c+'"></i>'+AREAS[k].n+'</button>'}).join("")+'</div><div class="panel" data-a="'+a+'" id="panel"></div></div>';
   main.innerHTML=h;
   main.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){location.hash="#/grado-"+g+"/"+b.dataset.go}});
   panel(g,a);
 }
 function panel(g,a){
   var e=DATA[g][a],el=document.getElementById("panel");
-  var all=e.units.concat(e.sims);
-  var h='<div class="prog"><span id="pl"></span><div class="bar2" aria-hidden="true"><i id="pf"></i></div><button class="linkb" id="rs" type="button">Reiniciar avance</button></div>';
-  if(e.tomos.length)h+='<div class="grp">Tomo completo</div><div class="tomos">'+e.tomos.map(function(t){return'<div class="tomo"><h3>'+esc(t.n)+'</h3><div class="btns">'+btns(t)+'</div></div>'}).join("")+'</div>';
-  function ul(list,title){if(!list.length)return"";return'<div class="grp">'+title+'</div><div class="units">'+list.map(function(u){var id=key(g,a,(u.sim?"s":"u")+u.n+u.title);var d=ls(id)==="1";return'<div class="unit'+(d?" done":"")+'" data-id="'+esc(id)+'"><div class="uhead"><input type="checkbox" aria-label="Marcar como terminada: '+esc(u.title)+'"'+(d?" checked":"")+'><span class="num">'+(u.sim?"★":(u.n<10?"0":"")+u.n)+'</span><button class="t" type="button" aria-expanded="false">'+esc(u.title)+'</button><span class="cnt">'+u.files.length+' archivo'+(u.files.length>1?"s":"")+'</span><span class="chev" aria-hidden="true">›</span></div><div class="ubody">'+u.files.map(function(f){return'<div class="frow"><span>'+esc(f.l)+'</span>'+btns(f)+'</div>'}).join("")+'</div></div>'}).join("")+'</div>'}
   e.sims.forEach(function(s){s.sim=1});
+  var all=e.units.concat(e.sims);
+  var h='<div class="tool"><span class="info">'+e.units.length+' unidades'+(e.sims.length?' · '+e.sims.length+' simulacro'+(e.sims.length>1?'s':''):'')+'</span><button class="linkb" id="rs" type="button">Reiniciar avance</button></div>';
+  if(e.tomos.length)h+=e.tomos.map(function(t){return'<div class="tomo rv" style="--c:'+AREAS[a].c+'">'+BOOK+'<div><h3>'+esc(t.n)+'</h3><small>Todo el grado en un solo documento</small></div><div class="btns">'+btns(t)+'</div></div>'}).join("");
+  function ul(list,title){if(!list.length)return"";return'<div class="grp">'+title+'</div><div class="units">'+list.map(function(u){var id=uid(g,a,u),d=ls(id)==="1";
+    return'<article class="unit rv'+(d?" done":"")+'" data-id="'+esc(id)+'"><div class="uh"><span class="sym" aria-hidden="true">'+esc(sym(u))+'</span><div><h3>'+esc(u.title)+'</h3><small>'+(u.sim?"Simulacro":"Unidad "+u.n)+' · '+u.files.length+' archivo'+(u.files.length>1?"s":"")+'</small></div><label class="chk"><input type="checkbox" aria-label="Marcar como terminada: '+esc(u.title)+'"'+(d?" checked":"")+'>Lista</label></div><div class="files">'+u.files.map(function(f){return'<div class="frow"><span>'+esc(f.l)+'</span>'+btns(f)+'</div>'}).join("")+'</div></article>'}).join("")+'</div>'}
   h+=ul(e.units,a==="geo"?"Guías y banco de ejercicios":"Unidades")+ul(e.sims,"Simulacros");
-  if(!e.units.length&&!e.sims.length&&!e.tomos.length)h+='<div class="empty">Aún no hay materiales para este grado.</div>';
-  el.innerHTML=h;
-  function prog(){var n=0;all.forEach(function(u){if(ls(key(g,a,(u.sim?"s":"u")+u.n+u.title))==="1")n++});document.getElementById("pl").textContent=n+" de "+all.length+" terminadas";document.getElementById("pf").style.width=(all.length?100*n/all.length:0)+"%"}
+  if(!all.length&&!e.tomos.length)h+='<div class="empty2">Aún no hay materiales para este grado.</div>';
+  el.innerHTML=h;reveal(el);
+  function prog(){var n=0;all.forEach(function(u){if(ls(uid(g,a,u))==="1")n++});var p=all.length?n/all.length:0,C=2*Math.PI*28;
+    document.getElementById("ring").innerHTML='<svg viewBox="0 0 70 70" aria-hidden="true"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" cx="35" cy="35" r="28" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p))+'"/></svg><div><b>'+Math.round(p*100)+'%</b><span>'+n+' de '+all.length+' listas</span></div>'}
   prog();
-  el.querySelectorAll(".unit").forEach(function(u){var tog=function(){var o=u.classList.toggle("open");u.querySelector("button.t").setAttribute("aria-expanded",o)};u.querySelector("button.t").onclick=tog;u.querySelector(".chev").onclick=tog;
-    u.querySelector("input").onchange=function(ev){ls(u.dataset.id,ev.target.checked?"1":null);u.classList.toggle("done",ev.target.checked);prog()}});
-  document.getElementById("rs").onclick=function(){all.forEach(function(u){ls(key(g,a,(u.sim?"s":"u")+u.n+u.title),null)});panel(g,a)};
+  el.querySelectorAll(".unit").forEach(function(u){u.querySelector("input").onchange=function(ev){ls(u.dataset.id,ev.target.checked?"1":null);u.classList.toggle("done",ev.target.checked);prog()}});
+  document.getElementById("rs").onclick=function(){all.forEach(function(u){ls(uid(g,a,u),null)});panel(g,a)};
 }
 function route(){var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
