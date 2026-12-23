@@ -65,3 +65,7 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 ## Glosario y laboratorios (quinta tanda)
 - `#/glosario`: 96 términos (16 por grado) con buscador y filtro por grado (`assets/glosario.js`).
 - 11 laboratorios nuevos (ahora 83): ángulos complementarios, polígonos regulares, Pitágoras con áreas, semejanza (k, k², k³), arco y sector, elipse, fracciones en la recta, desfase del seno, suma de Riemann, suma de dos dados y simulación de urna.
+
+## Geometría con práctica generada y 101 laboratorios (sexta tanda)
+- `assets/practica8.js`: 48 plantillas de Geometría (8 por grado). Ahora Geometría tiene, igual que Matemáticas y Estadística, **práctica rápida**, **simulacro nuevo cada vez** y **simulacro de versión fija** (`#/practica/N/geo`, `#/simulacro/N/geo`, `#/simulacro/N/geo/fijo`), repaso espaciado y constructor del docente. `#/simulacro/N` (sin área) sigue siendo el simulacro fijo del banco de la guía.
+- 18 laboratorios nuevos (101 en total): simetría, traslación, cilindro, homotecia, ley del seno, esfera, multiplicar con arreglos, plano cartesiano, cuadrado de un binomio, rectas paralelas y perpendiculares, logaritmo, límite de sen x/x, gráfico de barras, media y mediana, ruleta, percentiles, recta de regresión y promedio de dados (límite central).

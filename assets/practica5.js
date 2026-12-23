@@ -19,6 +19,6 @@ function(){var c=[["Fútbol",R(8,14)],["Voleibol",R(3,7)],["Natación",R(2,6)],[
 function(){var d=[R(2,9),R(2,9),R(2,9),R(2,9),R(2,9)],s=d.reduce(function(a,b){return a+b},0);d[4]+=(5-s%5)%5;s=d.reduce(function(a,b){return a+b},0);return Q("Calcula la media de: "+d.join(", ")+".",s/5,[[med(d),"calculó la mediana"],[s,"no dividió entre 5"],[s/5+1,"error al dividir"]],"Media = "+s+" ÷ 5 = "+s/5+".",1)},
 function(){var n=pick([10,20,25,40]),k=R(1,n/2);return Q("En una urna hay "+n+" balotas y "+k+" son rojas. ¿Cuál es la probabilidad de sacar una roja?",fr(k,n),[[fr(k,n-k),"comparó rojas con no rojas"],[fr(n-k,n),"calculó la probabilidad de no sacar roja"],[fr(1,n),"contó una sola balota favorable"]],"P = casos favorables ÷ casos posibles = "+k+"/"+n+".",1)}]);
 /* Simulacro de versión fija: mismas 20 preguntas siempre (semilla fija), para comparar cursos */
-var cod={mat:1,est:2};
+var cod={mat:1,est:2,geo:3};
 window.PRACT_SIM_FIX=function(g,a){var seed=(+g)*1000+cod[a]*37+11,rnd=Math.random;var x=seed;Math.random=function(){x=(x*1664525+1013904223)%4294967296;return x/4294967296};try{return window.PRACT_SIM(g,a,20)}finally{Math.random=rnd}};
 })();
