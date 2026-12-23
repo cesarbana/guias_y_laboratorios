@@ -21,3 +21,5 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - **Fichas de repaso** (`assets/fichas.js`): idea clave y ejemplo para cada unidad de las tres áreas; se despliegan en la tarjeta de la unidad.
 - **Resultados en Google Sheets** (opcional): ver `docs/resultados.md` y `assets/config.js`.
 - Ahora hay 42 laboratorios en total (7 por grado).
+- **Banco ampliado** (`assets/practica2.js`–`practica4.js`): problemas contextualizados y de varios pasos (niveles 1–4) para Matemáticas y Estadística 6.°–11.°; algunos incluyen tablas de datos.
+- **Simulacro en pantalla de Matemáticas y Estadística** (`#/simulacro/N/mat` y `#/simulacro/N/est`): 20 problemas de dificultad creciente, nuevos cada vez; resultado por competencia y nivel, con el tiempo empleado.

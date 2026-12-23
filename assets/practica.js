@@ -12,10 +12,10 @@ var CP="Planteamiento y resolución de problemas",CC="Comunicación, representac
 function Q(t,ok,bad,ex,lv,comp){
   ok=String(ok);var seen={},o=[];seen[ok]=1;
   bad.forEach(function(b){var v=String(b[0]);if(!seen[v]&&o.length<3){seen[v]=1;o.push([v,b[1]])}});
-  var k=1;while(o.length<3){var v=String(isNaN(+ok.replace(",","."))?ok+k:(+ok.replace(",","."))+k*(k%2?1:-2));k++;if(!seen[v]){seen[v]=1;o.push([v,"error de cálculo"])}}
+  var fb=0,k=1;while(o.length<3){fb=1;var v=String(isNaN(+ok.replace(",","."))?ok+k:(+ok.replace(",","."))+k*(k%2?1:-2));k++;if(!seen[v]){seen[v]=1;o.push([v,"error de cálculo"])}}
   o=sh(o.map(function(x){return{t:x[0],w:x[1]}}).concat([{t:ok,w:null}]));
   var key="";o.forEach(function(x,i){x.l="ABCD"[i];if(x.w===null)key=x.l});
-  return{t:t,fig:"",o:o,ok:key,lv:lv||2,comp:comp||CP,ex:ex}
+  return{t:t,fig:"",o:o,ok:key,lv:lv||2,comp:comp||CP,ex:ex,_bad:!!(fb&&isNaN(+ok.replace(",",".").replace(/[^0-9.\-]/g,"")))||(fb&&/\d$/.test(o.map(function(x){return x.t}).join("|"))&&isNaN(+ok))}
 }
 function sorted(a){return a.slice().sort(function(x,y){return x-y})}
 function mean(a){return a.reduce(function(s,x){return s+x},0)/a.length}
@@ -92,6 +92,14 @@ function(){var g=[R(20,50)/10,R(20,50)/10,R(20,50)/10],w=[20,30,50],s=(g[0]*w[0]
 function(){var a=R(10,30),b=R(5,20),c=R(10,30),d=R(5,20),t=a+b+c+d;return Q("Tabla: hay "+a+" hombres que estudian, "+b+" hombres que no, "+c+" mujeres que estudian y "+d+" que no. ¿P(estudia | es mujer)?",fr(c,c+d),[[fr(c,t),"dividió entre el total general"],[fr(c,a+c),"dividió entre los que estudian"],[fr(a+c,t),"calculó P(estudia)"]],"El espacio se reduce a las mujeres: "+c+"/("+c+"+"+d+") = "+fr(c,c+d)+".",3)},
 function(){var n=R(5,8),k=pick([2,3]);return Q("¿De cuántas formas se escoge un comité de "+k+" personas entre "+n+" (el orden no importa)?",C(n,k),[[P(n,k),"contó el orden (permutaciones)"],[Math.pow(n,k),"permitió repetir personas"],[n*k,"multiplicó n por k"]],"C("+n+","+k+") = "+C(n,k)+".",2)},
 function(){var mu=R(50,80),s=R(5,10),z=R(-2,2),x=mu+z*s;return Q("Un dato vale "+x+", la media es "+mu+" y la desviación estándar "+s+". ¿Cuánto vale su puntaje z?",sg(z),[[sg(-z),"restó en orden contrario"],[fm(x/s),"no restó la media"],[sg(x-mu),"no dividió entre la desviación"]],"z = (x − μ) ÷ σ = ("+x+" − "+mu+") ÷ "+s+" = "+sg(z)+".",2)}]);
-window.PRACT=function(g,a,n){var T=G[g+a];if(!T)return null;var out=[],seen={};n=n||8;var tries=0;while(out.length<n&&tries++<80){var q=pick(T)();if(seen[q.t])continue;seen[q.t]=1;q.n=out.length+1;out.push(q)}return out};
+function nz(x){return String(x).replace(/(\d)\.(\d{1,2})(?!\d)/g,"$1,$2").replace(/(^|[\s(=:])-(?=\d)/g,"$1−")}
+function norm(q){q.t=nz(q.t);q.ex=nz(q.ex);q.o.forEach(function(o){o.t=nz(o.t);if(o.w)o.w=nz(o.w)});if(q.tb)q.tb=q.tb.map(function(r){return r.map(nz)});return q}
+window.PQ={R:R,pick:pick,sh:sh,gcd:gcd,fr:fr,fm:fm,sg:sg,Q:Q,sorted:sorted,mean:mean,med:med,dat:dat,C:C,P:P,CP:CP,CC:CC,CR:CR};
+window.PRACT_ADD=function(g,a,arr){G[g+a]=(G[g+a]||[]).concat(arr)};
+window.PRACT=function(g,a,n){var T=G[g+a];if(!T)return null;var out=[],seen={};n=n||8;var tries=0;while(out.length<n&&tries++<80){var q=norm(pick(T)());if(q._bad||seen[q.t])continue;seen[q.t]=1;q.n=out.length+1;out.push(q)}return out};
+window.PRACT_SIM=function(g,a,n){var T=G[g+a];if(!T)return null;n=n||20;var pool=[],seen={},i,q;for(i=0;i<400;i++){q=norm(pick(T)());if(q._bad||seen[q.t])continue;seen[q.t]=1;pool.push(q)}
+  var quota={1:4,2:8,3:6,4:2},out=[];[1,2,3,4].forEach(function(l){sh(pool.filter(function(x){return x.lv==l})).slice(0,quota[l]).forEach(function(x){out.push(x)})});
+  if(out.length<n)sh(pool.filter(function(x){return out.indexOf(x)<0})).slice(0,n-out.length).forEach(function(x){out.push(x)});
+  out=out.slice(0,n).sort(function(a,b){return a.lv-b.lv});out.forEach(function(x,k){x.n=k+1});return out};
 window.PRACT_OK=function(g,a){return !!G[g+a]};
 })();
