@@ -8,10 +8,14 @@ function fr(n,d){var g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return d==1?String(n
 function fm(x){return String(Math.round(x*100)/100).replace(".",",")}
 function sg(n){return String(n).replace("-","−")}
 var CP="Planteamiento y resolución de problemas",CC="Comunicación, representación y modelación",CR="Razonamiento y argumentación";
+function altOpts(ok){var m=ok.match(/^(\d+)\/(\d+)$/);if(m){var a=+m[1],b=+m[2];return[(a+1)+"/"+b,a+"/"+(b+1),(a+2)+"/"+b,(a>1?a-1:a+3)+"/"+b,a+"/"+(b+2)]}
+  m=ok.match(/^([^\d−-]*)([−-]?)(\d+(?:[.,]\d+)?)(.*)$/);if(!m)return[];var neg=!!m[2],n=parseFloat(m[3].replace(",","."))*(neg?-1:1),dec=(m[3].split(/[.,]/)[1]||"").length,out=[];
+  [n+1,n-1,n*2,n+2,n-2,n+10,n/2,n*10,n-10].forEach(function(v){v=Math.round(v*Math.pow(10,dec))/Math.pow(10,dec);if(v===n||(!neg&&v<0)||(dec===0&&v!==Math.round(v)))return;var s=Math.abs(v).toFixed(dec).replace(".",",");out.push(m[1]+(v<0?"−":"")+s+m[4])});return out}
 /* Q(texto, correcta, [[valor,razón],...], explicación, nivel, competencia) */
 function Q(t,ok,bad,ex,lv,comp){
   ok=String(ok);var seen={},o=[];seen[ok]=1;
   bad.forEach(function(b){var v=String(b[0]);if(!seen[v]&&o.length<3){seen[v]=1;o.push([v,b[1]])}});
+  if(o.length<3)altOpts(ok).forEach(function(v){if(!seen[v]&&o.length<3){seen[v]=1;o.push([v,"error de cálculo"])}});
   var fb=0,k=1;while(o.length<3){fb=1;var v=String(isNaN(+ok.replace(",","."))?ok+k:(+ok.replace(",","."))+k*(k%2?1:-2));k++;if(!seen[v]){seen[v]=1;o.push([v,"error de cálculo"])}}
   o=sh(o.map(function(x){return{t:x[0],w:x[1]}}).concat([{t:ok,w:null}]));
   var key="";o.forEach(function(x,i){x.l="ABCD"[i];if(x.w===null)key=x.l});
