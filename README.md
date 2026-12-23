@@ -41,3 +41,8 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - `#/logros`: 13 insignias (primer paso, rachas de 3 y 7 días, 100/500 preguntas, laboratorios explorados, retos, repaso, remontada…) y racha de estudio. Aviso emergente al ganar una.
 - `#/reto`: 3 preguntas nuevas cada día, iguales para todo el grado; cuenta para la insignia «Reto del día ×3».
 - Todo se guarda en el navegador (`mat:bg`); no se envía a ningún servidor.
+
+## Pistas graduales y laboratorios (tercera tanda)
+- En el modo Práctica cada pregunta tiene hasta 2 pistas: una general según la competencia y otra con el primer paso de la solución (se omite si revelaría la respuesta). No hay pistas en modo Examen.
+- Ahora hay 72 laboratorios (Geometría 18, Matemáticas 28, Estadística 24 aprox. por grado).
+- Revisión automática usada: `chk.js` (400 simulacros por celda), `chk2.js` (ítems del constructor deterministas) y un recorrido de las 67 rutas del sitio sin errores.
