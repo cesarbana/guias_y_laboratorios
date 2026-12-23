@@ -54,5 +54,5 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - Prueba hecha: con la red cortada se abren inicio, grados, laboratorios, prácticas y simulacros (110 archivos en caché). Lo único que no funciona sin internet son los archivos de Drive.
 
 ## Cuarta tanda de plantillas de práctica
-- `assets/practica6.js`: 4 plantillas nuevas por grado y área (6.°–11.°), 48 en total.
+- `assets/practica6.js`: 4 plantillas nuevas por grado y área (6.°–11.°), 48 en total. Quinta tanda: `assets/practica7.js` (otras 48, con temas nuevos como pictogramas, volumen, semejanza, integrales y distribución normal).
 - `Q()` ahora genera distractores alternativos con el mismo formato (fracciones, %, $, °), lo que eliminó casi todas las preguntas descartadas del generador.
