@@ -231,3 +231,19 @@ a{color:inherit}h1,h2,h3{font-family:var(--hd);line-height:1.08;margin:0;letter-
 .qtbl{margin:14px 0;overflow-x:auto}.qtbl table{border-collapse:collapse;width:100%;max-width:520px;font-size:16px}
 .qtbl th{background:var(--geo);color:#fff;padding:8px 12px;text-align:center;font-weight:700}
 .qtbl td{border:1px solid var(--line);padding:7px 12px;text-align:center}.qtbl td:first-child{font-weight:700;text-align:left;background:color-mix(in srgb,var(--geo) 7%,transparent)}
+
+/* constructor docente */
+.cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:14px 0}
+.fld{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem}
+.fld select,.fld input{font:inherit;padding:9px 10px;border:1px solid #d6dbe6;border-radius:10px;background:#fff}
+.csticky{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e1e5ee;border-radius:12px;padding:10px 14px;margin:14px 0;box-shadow:0 4px 14px rgba(20,30,60,.08)}
+.cta.sm{padding:8px 14px;font-size:.9rem}.cta[disabled]{opacity:.45;cursor:not-allowed}
+.ccand{margin-top:12px}.ccand.on{outline:2px solid #1f9d55}
+.chead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.chk{font-weight:700;display:flex;gap:6px;align-items:center}.chips em{font-style:normal;background:#eef1f7;border-radius:20px;padding:2px 10px;font-size:.8rem}
+.linkb{margin-left:auto;background:none;border:0;color:#2f4b7c;font-weight:700;cursor:pointer}
+.ct{font-weight:600;margin:6px 0}.copts{list-style:none;padding:0;margin:8px 0}.copts li{padding:4px 8px;border-radius:8px}.copts li.cok{background:#e7efe3;font-weight:700}
+.cex{font-size:.88rem;color:#4a4540;background:#f4f1ec;border-radius:8px;padding:8px 10px}
+.lurl{width:100%;box-sizing:border-box;font:inherit;font-size:.85rem;padding:9px;margin:8px 0;border:1px solid #d6dbe6;border-radius:8px}
+.ghost{text-decoration:none}
+.chk input{appearance:auto;-webkit-appearance:checkbox;width:22px;height:22px;accent-color:#1f9d55;margin:0}

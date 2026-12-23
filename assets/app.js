@@ -114,8 +114,8 @@ function sendRes(area,g,titulo,ok,N,byC){
   try{if(!window.CFG||!CFG.endpoint)return;var nm=ls("mat:alumno");if(!nm)return;
     fetch(CFG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({alumno:nm,area:area,grado:g,actividad:titulo,aciertos:ok,total:N,porcentaje:Math.round(100*ok/N),competencias:Object.keys(byC).map(function(k){return k+": "+byC[k].a+"/"+byC[k].t}).join(" | ")})})}catch(e){}
 }
-function simulacro(g,area,kind,fijo){
-  area=area||"geo";var isSim=kind==="simulacro"&&area!=="geo";var S=area==="geo"?(window.SIMS&&window.SIMS[g]):{titulo:(isSim?"Simulacro"+(fijo?" (versión fija)":""):"Práctica")+" · "+(area==="mat"?"Matemáticas":"Estadística")+" "+g+".°",gen:function(n){return isSim?(fijo?window.PRACT_SIM_FIX(g,area):window.PRACT_SIM(g,area,20)):window.PRACT(g,area,n||8)},sim:isSim};if(!S||(area!=="geo"&&!(window.PRACT_OK&&PRACT_OK(g,area)))){location.hash="#/";return}
+function simulacro(g,area,kind,fijo,custom){
+  area=area||"geo";var isSim=(kind==="simulacro"||!!custom)&&area!=="geo";var S=custom?{titulo:custom.titulo,items:custom.items,sim:true,intro:" preguntas escogidas por tu profesor. Usa lápiz y papel."}:area==="geo"?(window.SIMS&&window.SIMS[g]):{titulo:(isSim?"Simulacro"+(fijo?" (versión fija)":""):"Práctica")+" · "+(area==="mat"?"Matemáticas":"Estadística")+" "+g+".°",gen:function(n){return isSim?(fijo?window.PRACT_SIM_FIX(g,area):window.PRACT_SIM(g,area,20)):window.PRACT(g,area,n||8)},sim:isSim};if(!S||(area!=="geo"&&!(window.PRACT_OK&&PRACT_OK(g,area)))){location.hash="#/";return}
   nav(g);document.title="Simulacro "+g+".° · Guías y laboratorios";
   var cnt=8,t0=0,items=S.items||S.gen(cnt),N=items.length,ans=[],mode="practica",i=0,checked=[],bk="mat:sim:"+area+g+":best";
   var back="#/grado-"+g+"/"+area;
@@ -123,7 +123,7 @@ function simulacro(g,area,kind,fijo){
   function intro(){
     if(S.gen){items=S.gen(cnt);N=items.length}
     var best=ls(bk);
-    shell('<div class="qcard"><h2>'+esc(S.titulo)+'</h2><p class="qlead">'+N+(S.sim?' problemas de dificultad creciente, con contexto y varios pasos. '+(fijo?'Es siempre el mismo simulacro, para comparar resultados entre estudiantes o cursos.':'Son nuevos cada vez.')+' Usa lápiz y papel; tiempo sugerido: 60 minutos.':S.gen?' ejercicios nuevos cada vez, con números al azar. Usa lápiz y papel.':' preguntas tipo Saber, con una sola respuesta correcta. Puedes usar lápiz y papel.')+(best?' <b>Tu mejor resultado: '+best+' de '+N+'.</b>':'')+'</p>'+
+    shell('<div class="qcard"><h2>'+esc(S.titulo)+'</h2><p class="qlead">'+N+(S.intro?S.intro:S.sim?' problemas de dificultad creciente, con contexto y varios pasos. '+(fijo?'Es siempre el mismo simulacro, para comparar resultados entre estudiantes o cursos.':'Son nuevos cada vez.')+' Usa lápiz y papel; tiempo sugerido: 60 minutos.':S.gen?' ejercicios nuevos cada vez, con números al azar. Usa lápiz y papel.':' preguntas tipo Saber, con una sola respuesta correcta. Puedes usar lápiz y papel.')+(best?' <b>Tu mejor resultado: '+best+' de '+N+'.</b>':'')+'</p>'+
     '<div class="modes"><label class="mode"><input type="radio" name="m" value="practica" checked><span><b>Práctica</b>Te digo si acertaste y por qué, pregunta por pregunta.</span></label>'+
     '<label class="mode"><input type="radio" name="m" value="examen"><span><b>Examen</b>Ves el resultado completo al final, como en la prueba real.</span></label></div>'+
     (S.gen&&!S.sim?'<label class="fld">Cantidad de ejercicios <select id="cnt"><option>8</option><option>15</option><option>20</option></select></label>':'')+(window.CFG&&CFG.endpoint?'<label class="fld">Tu nombre y curso (para que tu profesor vea tu resultado) <input id="nm" type="text" maxlength="60" placeholder="Ej.: Ana P. · 9A" value="'+esc(ls("mat:alumno")||"")+'"></label>':'')+'<button class="cta" id="go" type="button">Empezar '+ARROW+'</button></div>');
@@ -177,7 +177,38 @@ function labPage(g,id){
   Lb.P.forEach(function(q){document.getElementById("r_"+q.k).oninput=upd});upd();window.scrollTo(0,0);
 }
 
-function route(){var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
+/* ===== Constructor de simulacros para docentes ===== */
+var LVN=["","Básico","Medio","Alto","Reto"];
+function buildFrom(g,area,code){var out=[];code.split("-").forEach(function(c){var p=c.split(".");var q=window.PRACT_ITEM&&PRACT_ITEM(g,area,+p[0],parseInt(p[1],36));if(q){q.n=out.length+1;out.push(q)}});return out}
+function constructor(){
+  nav(null);document.title="Constructor de simulacros · Guías y laboratorios";
+  var st={g:9,a:"mat",cands:[],sel:[]};
+  main.innerHTML='<section class="gb" data-a="mat"><div class="wrap gb-in"><div><div class="crumb"><a href="#/">Inicio</a> / Docentes</div><h1><small>Herramienta para docentes</small>Constructor de simulacros</h1></div></div><div class="bignum" aria-hidden="true">✎</div></section><div class="wrap"><div class="qwrap" data-ar="mat" id="cw"></div></div>';
+  var cw=document.getElementById("cw");
+  function draw(){
+    var h='<div class="qcard"><p class="qlead" style="margin-top:0">Escoge grado y área, genera propuestas, marca las preguntas que quieres y crea un <b>enlace único</b>. Todos tus estudiantes verán exactamente las mismas preguntas.</p><div class="cgrid"><label class="fld">Grado <select id="cg">'+[6,7,8,9,10,11].map(function(x){return'<option'+(x==st.g?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label><label class="fld">Área <select id="ca"><option value="mat"'+(st.a=="mat"?" selected":"")+'>Matemáticas</option><option value="est"'+(st.a=="est"?" selected":"")+'>Estadística</option></select></label><label class="fld">Nombre del simulacro <input id="cn" type="text" maxlength="50" placeholder="Ej.: Parcial 3 · 9.° A" value="'+esc(st.name||"")+'"></label></div><button class="cta" id="cgen" type="button">'+(st.cands.length?"Generar otras propuestas":"Generar propuestas")+'</button></div>';
+    if(st.cands.length){
+      h+='<div class="csticky"><b>Seleccionadas: '+st.sel.length+'</b><button class="cta sm" id="clink" type="button"'+(st.sel.length?"":" disabled")+'>Crear enlace</button></div><div id="clinkbox"></div>';
+      h+=st.cands.map(function(c,i){var on=st.sel.indexOf(i)>=0,ok=c.q.o.filter(function(o){return o.w===null})[0];
+        return'<div class="qcard ccand'+(on?" on":"")+'"><div class="chead"><label class="chk"><input type="checkbox" data-i="'+i+'"'+(on?" checked":"")+'> '+(on?"Incluida #"+(st.sel.indexOf(i)+1):"Incluir")+'</label><span class="chips"><em>'+LVN[c.q.lv]+'</em></span><button class="linkb" data-r="'+i+'" type="button">↻ Cambiar</button></div><p class="ct">'+esc(c.q.t)+'</p>'+tabl(c.q.tb)+'<ul class="copts">'+c.q.o.map(function(o){return'<li class="'+(o.w===null?"cok":"")+'"><b>'+o.l+'</b> '+esc(o.t)+(o.w===null?" ✓":"")+'</li>'}).join("")+'</ul><p class="cex"><b>Solución:</b> '+esc(c.q.ex)+'</p></div>'}).join("")}
+    cw.innerHTML=h;
+    document.getElementById("cg").onchange=function(){st.g=+this.value;st.cands=[];st.sel=[];draw()};
+    document.getElementById("ca").onchange=function(){st.a=this.value;st.cands=[];st.sel=[];draw()};
+    document.getElementById("cn").oninput=function(){st.name=this.value};
+    document.getElementById("cgen").onclick=function(){gen()};
+    cw.querySelectorAll("input[data-i]").forEach(function(b){b.onchange=function(){var i=+b.dataset.i,k=st.sel.indexOf(i);if(k>=0)st.sel.splice(k,1);else st.sel.push(i);var y=window.scrollY;draw();window.scrollTo(0,y)}});
+    cw.querySelectorAll("button[data-r]").forEach(function(b){b.onclick=function(){var i=+b.dataset.r;st.cands[i]=one(i);var y=window.scrollY;draw();window.scrollTo(0,y)}});
+    var cl=document.getElementById("clink");if(cl)cl.onclick=link;
+  }
+  function one(avoid){var nt=PRACT_NT(st.g,st.a),tries=0,c;while(tries++<60){var ti=Math.floor(Math.random()*nt),sd=1+Math.floor(Math.random()*2000000000),q=PRACT_ITEM(st.g,st.a,ti,sd);if(!q)continue;if(st.cands.some(function(x,j){return j!==avoid&&x.q.t===q.t}))continue;return{ti:ti,sd:sd,q:q}}return st.cands[avoid]}
+  function gen(){st.cands=[];st.sel=[];var i;for(i=0;i<24;i++){var c=one(-1);st.cands.push(c)}st.cands.sort(function(a,b){return a.q.lv-b.q.lv});draw();window.scrollTo(0,300)}
+  function link(){var code=st.sel.map(function(i){return st.cands[i].ti+"."+st.cands[i].sd.toString(36)}).join("-");var nm=(st.name||"").trim()||"Simulacro de "+st.g+".° "+(st.a=="mat"?"Matemáticas":"Estadística");var base=location.href.split("#")[0],url=base+"#/examen/"+st.g+"/"+st.a+"/"+code+"/"+encodeURIComponent(nm);
+    document.getElementById("clinkbox").innerHTML='<div class="qcard"><b>Enlace para tus estudiantes ('+st.sel.length+' preguntas)</b><input id="lurl" class="lurl" type="text" readonly value="'+esc(url)+'"><div class="qnav" style="justify-content:flex-start;gap:10px"><button class="cta sm" id="lcp" type="button">Copiar enlace</button><a class="ghost" href="'+esc(url)+'" target="_blank" rel="noopener">Probar</a></div><p class="qlead" style="margin:10px 0 0">Guarda este enlace: es la única forma de recuperar este simulacro. Si cambias las preguntas, el enlace es otro.</p></div>';
+    document.getElementById("lcp").onclick=function(){var i=document.getElementById("lurl");i.select();try{navigator.clipboard.writeText(url)}catch(e){document.execCommand("copy")}this.textContent="¡Copiado!"};document.getElementById("clinkbox").scrollIntoView({behavior:"smooth",block:"center"})}
+  draw();
+}
+
+function route(){var ex=location.hash.match(/^#\/examen\/(\d+)\/(\w+)\/([\w.\-]+)(?:\/(.+))?/);if(ex){var its=buildFrom(ex[1],ex[2],ex[3]);if(!its.length){location.hash="#/";return}simulacro(ex[1],ex[2],"simulacro",false,{titulo:ex[4]?decodeURIComponent(ex[4]):"Simulacro",items:its});return}if(/^#\/constructor/.test(location.hash)){constructor();return}var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 var th=document.getElementById("theme");
 var cur=ls("mat:theme");if(cur)document.documentElement.setAttribute("data-theme",cur);

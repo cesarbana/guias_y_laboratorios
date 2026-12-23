@@ -95,6 +95,8 @@ function(){var mu=R(50,80),s=R(5,10),z=R(-2,2),x=mu+z*s;return Q("Un dato vale "
 function nz(x){return String(x).replace(/(\d)\.(\d{1,2})(?!\d)/g,"$1,$2").replace(/(^|[\s(=:])-(?=\d)/g,"$1−")}
 function norm(q){q.t=nz(q.t);q.ex=nz(q.ex);q.o.forEach(function(o){o.t=nz(o.t);if(o.w)o.w=nz(o.w)});if(q.tb)q.tb=q.tb.map(function(r){return r.map(nz)});return q}
 window.PQ={R:R,pick:pick,sh:sh,gcd:gcd,fr:fr,fm:fm,sg:sg,Q:Q,sorted:sorted,mean:mean,med:med,dat:dat,C:C,P:P,CP:CP,CC:CC,CR:CR};
+window.PRACT_NT=function(g,a){return(G[g+a]||[]).length};
+window.PRACT_ITEM=function(g,a,ti,seed){var T=G[g+a];if(!T||!T[ti])return null;var rnd=Math.random,x=seed>>>0;Math.random=function(){x=(x*1664525+1013904223)%4294967296;return x/4294967296};try{var q=norm(T[ti]());return q._bad?null:q}finally{Math.random=rnd}};
 window.PRACT_ADD=function(g,a,arr){G[g+a]=(G[g+a]||[]).concat(arr)};
 window.PRACT=function(g,a,n){var T=G[g+a];if(!T)return null;var out=[],seen={};n=n||8;var tries=0;while(out.length<n&&tries++<80){var q=norm(pick(T)());if(q._bad||seen[q.t])continue;seen[q.t]=1;q.n=out.length+1;out.push(q)}return out};
 window.PRACT_SIM=function(g,a,n){var T=G[g+a];if(!T)return null;n=n||20;var pool=[],seen={},i,q;for(i=0;i<400;i++){q=norm(pick(T)());if(q._bad||seen[q.t])continue;seen[q.t]=1;pool.push(q)}

@@ -25,3 +25,8 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - **Simulacro en pantalla de Matemáticas y Estadística** (`#/simulacro/N/mat` y `#/simulacro/N/est`): 20 problemas de dificultad creciente, nuevos cada vez; resultado por competencia y nivel, con el tiempo empleado.
 - **Simulacro de versión fija** (`#/simulacro/N/area/fijo`): semilla fija, siempre las mismas 20 preguntas; sirve para aplicar la misma prueba a todo el curso y comparar.
 - `assets/practica5.js`: preguntas de nivel básico para 9.°–11.° y el generador de la versión fija.
+
+## Ampliación del 23-dic (todos los grados)
+- Ahora hay 60 laboratorios: Geometría, Matemáticas y Estadística en cada grado de 6.° a 11.° (12 de Matemáticas y 6 de Estadística nuevos).
+- **Constructor de simulacros del docente** (`#/constructor`): se generan 24 propuestas por grado y área, se marcan las preguntas deseadas (con «↻ Cambiar» para otra versión) y se crea un enlace `#/examen/grado/area/código/título`. Quien abre el enlace ve exactamente esas preguntas, en modo examen.
+- Salvedad: el enlace no es un examen seguro (las respuestas pueden deducirse del código de la página) y los resultados solo se guardan si se activa Google Sheets (`docs/resultados.md`).
