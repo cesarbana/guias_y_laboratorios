@@ -82,7 +82,7 @@ function grade(g,a){
   main.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){location.hash="#/grado-"+g+"/"+b.dataset.go}});
   panel(g,a);
 }
-function fich(g,a,u){var F=window.FICHAS&&FICHAS[g+"|"+a+"|"+u.title],E=window.ERRORES&&ERRORES[g+"|"+a+"|"+u.title];if(!F)return"";return'<details class="ficha"><summary>Ficha de repaso</summary><p><b>Idea clave.</b> '+esc(F[0])+'</p><p class="fe"><b>Ejemplo.</b> '+esc(F[1])+'</p>'+(E?'<p class="fx"><b>Error común.</b> '+esc(E[0])+'<br><b>Cómo evitarlo:</b> '+esc(E[1])+'</p>':'')+'</details>'}
+function fich(g,a,u){var F=window.FICHAS&&FICHAS[g+"|"+a+"|"+u.title],E=window.ERRORES&&ERRORES[g+"|"+a+"|"+u.title],PS=window.PASOS&&PASOS[g+"|"+a+"|"+u.title];if(!F)return"";return'<details class="ficha"><summary>Ficha de repaso</summary><p><b>Idea clave.</b> '+esc(F[0])+'</p><p class="fe"><b>Ejemplo.</b> '+esc(F[1])+'</p>'+(PS?'<details class="ps"><summary>Ejemplo resuelto paso a paso</summary><p><b>Problema.</b> '+esc(PS.p)+'</p><ol>'+PS.s.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ol><p class="pr"><b>Respuesta:</b> '+esc(PS.r)+'</p></details>':'')+(E?'<p class="fx"><b>Error común.</b> '+esc(E[0])+'<br><b>Cómo evitarlo:</b> '+esc(E[1])+'</p>':'')+'</details>'}
 function panel(g,a){
   var e=DATA[g][a],el=document.getElementById("panel");
   e.sims.forEach(function(s){s.sim=1});

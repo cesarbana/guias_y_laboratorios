@@ -272,3 +272,6 @@ main:focus{outline:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tools{background:#101a2e;border-color:#25324d}:root:not([data-theme=light]) .tools a{background:#1b2a47;color:#c9d3e6}:root:not([data-theme=light]) .tools a[aria-current=page]{background:#F2B134;color:#12203B}}
 button,.cta,.opt,.tools a{min-height:44px}
 .ficha .fx{background:#fdecea;border-left:4px solid #c0392b;border-radius:8px;padding:8px 12px;margin:8px 0 0;font-size:.92rem}
+.ficha .ps{margin:10px 0 0;border:1px dashed #9db4d6;border-radius:10px;padding:6px 12px;background:rgba(255,255,255,.6)}
+.ficha .ps summary{cursor:pointer;font-weight:700;color:#2f4b7c;padding:6px 0}.ficha .ps ol{margin:6px 0 6px 20px;padding:0}.ficha .ps li{margin:4px 0}
+.ficha .ps .pr{background:#e7efe3;border-radius:8px;padding:6px 10px;font-weight:600}
