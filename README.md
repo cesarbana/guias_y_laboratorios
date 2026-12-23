@@ -12,3 +12,7 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 
 ## Enlaces y privacidad
 Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda verlos, las carpetas deben estar compartidas como «Cualquier persona con el enlace · Lector». Solo se enlazan versiones de estudiante; los archivos del docente no están compartidos.
+
+## Contenido interactivo
+- **Simulacros en pantalla** (Geometría 6.°–11.°): `assets/sim/simN.js` + figuras en `assets/sim/N/`. Ruta `#/simulacro/N`.
+- **Laboratorios con deslizadores** (2 por grado, Geometría): definidos en `assets/labs.js`. Ruta `#/lab/N/id`. Para agregar uno, copia un objeto de `LABS` (parámetros `P`, dibujo `draw`, lecturas `out`, pregunta `q`).

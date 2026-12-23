@@ -210,3 +210,15 @@ a{color:inherit}h1,h2,h3{font-family:var(--hd);line-height:1.08;margin:0;letter-
 .simban .sb-i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--sun);color:var(--ink);font-size:26px;flex:none}
 .simban div{flex:1;min-width:200px}.simban b{display:block;font:800 20px var(--hd)}.simban small{color:#DCE6FF;font-size:15px}
 .simban .cta{background:#fff;color:var(--ink)}
+
+/* laboratorios */
+.labgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}@media(max-width:700px){.labgrid{grid-template-columns:1fr}}
+.labsvg{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.labsvg svg{display:block;width:100%;height:auto}
+.sl{display:block;margin-bottom:16px;font-weight:600}.sl span{display:flex;justify-content:space-between;margin-bottom:6px}.sl b{color:var(--geo)}
+.sl input{width:100%;accent-color:var(--geo);height:28px}
+.lout{display:grid;gap:8px}.lout div{background:color-mix(in srgb,var(--geo) 8%,transparent);border-radius:12px;padding:10px 14px}.lout small{display:block;color:var(--mut);font-size:13px}.lout b{font:700 17px var(--hd)}
+.labcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.labcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);transition:.2s}
+.labcard:hover{transform:translateY(-3px);border-color:var(--geo)}
+.labcard .li{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--geo);color:#fff;font:800 20px var(--hd)}
+.labcard b{font:700 17px var(--hd)}.labcard small{color:var(--mut)}

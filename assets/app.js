@@ -92,6 +92,8 @@ function panel(g,a){
     return'<article class="unit rv'+(d?" done":"")+'" data-id="'+esc(id)+'"><div class="uh"><span class="sym" aria-hidden="true">'+esc(sym(u))+'</span><div><h3>'+esc(u.title)+'</h3><small>'+(u.sim?"Simulacro":"Unidad "+u.n)+' · '+u.files.length+' archivo'+(u.files.length>1?"s":"")+'</small></div><label class="chk"><input type="checkbox" aria-label="Marcar como terminada: '+esc(u.title)+'"'+(d?" checked":"")+'>Lista</label></div><div class="files">'+u.files.map(function(f){return'<div class="frow"><span>'+esc(f.l)+'</span>'+btns(f)+'</div>'}).join("")+'</div></article>'}).join("")+'</div>'}
   h+=ul(e.units,a==="geo"?"Guías y banco de ejercicios":"Unidades");
   if(a==="geo"&&window.SIMS&&window.SIMS[g])h+='<a class="simban rv" href="#/simulacro/'+g+'"><span class="sb-i">★</span><div><b>Resuelve el simulacro en pantalla</b><small>20 preguntas con corrección inmediata, explicación de cada error y resultado por competencia.</small></div><span class="cta sm">Empezar</span></a>';
+  var lbs=(window.LABS||[]).filter(function(x){return x.g==g});
+  if(a==="geo"&&lbs.length)h+='<h3 class="gt pad">Laboratorios interactivos</h3><div class="labcards">'+lbs.map(function(x){return'<a class="labcard rv" href="#/lab/'+g+'/'+x.id+'"><span class="li">'+x.ic+'</span><b>'+esc(x.t)+'</b><small>Mueve los deslizadores y descubre</small></a>'}).join("")+'</div>';
   h+=ul(e.sims,"Simulacros en PDF");
   if(!all.length&&!e.tomos.length)h+='<div class="empty2">Aún no hay materiales para este grado.</div>';
   el.innerHTML=h;reveal(el);
@@ -150,7 +152,22 @@ function simulacro(g){
   intro();
 }
 
-function route(){var s=location.hash.match(/^#\/simulacro\/(\d+)/);if(s){simulacro(s[1]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
+/* ===== Laboratorios interactivos ===== */
+function labPage(g,id){
+  var Lb=(window.LABS||[]).filter(function(x){return x.g==g&&x.id==id})[0];if(!Lb){location.hash="#/";return}
+  nav(g);document.title=Lb.t+" · Guías y laboratorios";
+  var back="#/grado-"+g+"/geo",p={};Lb.P.forEach(function(q){p[q.k]=q.v});
+  main.innerHTML='<section class="gb" data-a="geo"><div class="wrap gb-in"><div><div class="crumb"><a href="#/">Inicio</a> / <a href="'+back+'">Grado '+g+'.°</a> / Laboratorio</div><h1><small>Laboratorio interactivo</small>'+esc(Lb.t)+'</h1></div></div><div class="bignum" aria-hidden="true">'+Lb.ic+'</div></section>'+
+  '<div class="wrap"><div class="qwrap"><div class="qcard"><p class="qlead" style="margin-top:0">'+esc(Lb.intro)+'</p><div class="labgrid"><div class="labsvg"><svg id="lsv" viewBox="0 0 400 300" role="img" aria-label="Dibujo interactivo"></svg></div><div class="labctl">'+
+  Lb.P.map(function(q){return'<label class="sl"><span>'+esc(q.l)+' <b id="v_'+q.k+'"></b></span><input type="range" id="r_'+q.k+'" min="'+q.min+'" max="'+q.max+'" step="'+q.step+'" value="'+q.v+'"></label>'}).join("")+
+  '<div id="lout" class="lout"></div></div></div><div class="fb good" style="margin-top:18px"><b>Piensa:</b> '+esc(Lb.q)+'</div><div class="qnav"><a class="ghost" href="'+back+'">← Volver a las guías</a>'+(window.SIMS&&window.SIMS[g]?'<a class="cta" href="#/simulacro/'+g+'">Probar el simulacro '+ARROW+'</a>':'<span></span>')+'</div></div></div></div>';
+  function upd(){Lb.P.forEach(function(q){p[q.k]=+document.getElementById("r_"+q.k).value;document.getElementById("v_"+q.k).textContent=String(p[q.k]).replace(".",",")});
+    document.getElementById("lsv").innerHTML=Lb.draw(p);
+    document.getElementById("lout").innerHTML=Lb.out(p).map(function(o){return'<div><small>'+esc(o[0])+'</small><b>'+esc(String(o[1]))+'</b></div>'}).join("")}
+  Lb.P.forEach(function(q){document.getElementById("r_"+q.k).oninput=upd});upd();window.scrollTo(0,0);
+}
+
+function route(){var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/simulacro\/(\d+)/);if(s){simulacro(s[1]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 var th=document.getElementById("theme");
 var cur=ls("mat:theme");if(cur)document.documentElement.setAttribute("data-theme",cur);
