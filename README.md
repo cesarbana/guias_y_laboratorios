@@ -16,3 +16,5 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 ## Contenido interactivo
 - **Simulacros en pantalla** (Geometría 6.°–11.°): `assets/sim/simN.js` + figuras en `assets/sim/N/`. Ruta `#/simulacro/N`.
 - **Laboratorios con deslizadores** (2 por grado, Geometría): definidos en `assets/labs.js`. Ruta `#/lab/N/id`. Para agregar uno, copia un objeto de `LABS` (parámetros `P`, dibujo `draw`, lecturas `out`, pregunta `q`).
+- **Práctica rápida** (Matemáticas y Estadística 6.°–11.°): `assets/practica.js` genera ejercicios con números al azar (la respuesta se calcula en el código). Ruta `#/practica/N/area`.
+- Laboratorios de Matemáticas y Estadística: un laboratorio por grado y área (campo `a` en `LABS`).

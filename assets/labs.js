@@ -76,5 +76,74 @@ var LABS=[
  out:function(p){var a=Math.max(p.a,p.b),b=Math.min(p.a,p.b),c=Math.sqrt(a*a-b*b);return[["Ecuación","x²/"+p.a*p.a+" + y²/"+p.b*p.b+" = 1"],["Distancia focal c","√("+a*a+" − "+b*b+") = "+f(c,2)],["Excentricidad e","c ÷ a = "+f(c/a,2)]]},
  q:"¿Qué valor tiene la excentricidad cuando a = b? ¿Y qué pasa con e cuando la elipse se aplasta?"}
 ];
+
+/* ===== Matemáticas y Estadística ===== */
+var BAR=function(x,y,w,h,col){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" rx="4"/>'};
+LABS.push(
+{a:"mat",g:6,id:"frac",t:"Fracciones equivalentes",ic:"½",intro:"Una fracción se puede escribir de muchas formas. Multiplica numerador y denominador por el mismo número y mira la barra.",
+ P:[{k:"n",l:"Numerador",min:1,max:5,step:1,v:1},{k:"d",l:"Denominador",min:2,max:6,step:1,v:2},{k:"m",l:"Multiplicar por",min:1,max:6,step:1,v:3}],
+ draw:function(p){var n=Math.min(p.n,p.d),w=340,s="";function bar(y,N,D,col){var i,t="";for(i=0;i<D;i++)t+=BAR(30+i*w/D,y,w/D-3,60,i<N?col:"#E6E9F0");return t}return bar(50,n,p.d,C.a)+bar(170,n*p.m,p.d*p.m,C.b)+T(200,40,n+"/"+p.d,C.a,18)+T(200,160,n*p.m+"/"+p.d*p.m,C.b,18)},
+ out:function(p){var n=Math.min(p.n,p.d);return[["Fracción original",n+"/"+p.d],["Fracción equivalente",n+"×"+p.m+" / "+p.d+"×"+p.m+" = "+n*p.m+"/"+p.d*p.m],["¿Valen lo mismo?","Sí: la parte pintada es igual"]]},
+ q:"¿Cómo puedes saber si dos fracciones son equivalentes sin dibujar? Prueba con 2/3 y 4/6."},
+{a:"mat",g:7,id:"prop",t:"Proporcionalidad directa",ic:"∝",intro:"Si una cantidad se duplica, la otra también. Mira cómo los puntos quedan sobre una recta que pasa por el origen.",
+ P:[{k:"k",l:"Precio de 1 unidad ($ mil)",min:1,max:6,step:1,v:3},{k:"n",l:"Unidades compradas",min:1,max:8,step:1,v:5}],
+ draw:function(p){var ox=40,oy=260,sx=40,sy=Math.min(30,220/(p.k*8)),s=L([ox,oy],[ox+8.5*sx,oy],C.ink,2)+L([ox,oy],[ox,20],C.ink,2)+L([ox,oy],[ox+8*sx,oy-8*p.k*sy],C.a,3);for(var i=1;i<=8;i++){s+=dot([ox+i*sx,oy-i*p.k*sy],i==p.n?C.b:C.a,i==p.n?8:4);s+=T(ox+i*sx,oy+18,i,C.ink,11)}return s+T(210,oy+40,"unidades",C.ink,12)+T(18,140,"$",C.ink,12)},
+ out:function(p){return[["Razón","$"+p.k+" mil por unidad (constante)"],["Costo de "+p.n,p.n+" × "+p.k+" = $"+p.n*p.k+" mil"]]},
+ q:"¿Qué le pasa al costo si compras el doble de unidades? ¿Y si el precio por unidad es el doble?"},
+{a:"mat",g:8,id:"nota",t:"El cuadrado de un binomio",ic:"(a+b)²",intro:"El área del cuadrado grande es (a + b)². Se descompone en cuatro partes: a², b² y dos rectángulos ab.",
+ P:[{k:"a",l:"Lado a",min:1,max:6,step:1,v:4},{k:"b",l:"Lado b",min:1,max:5,step:1,v:2}],
+ draw:function(p){var u=Math.min(36,260/(p.a+p.b)),x0=70,y0=20,A=p.a*u,B=p.b*u;return '<rect x="'+x0+'" y="'+y0+'" width="'+A+'" height="'+A+'" fill="#3563C944" stroke="'+C.a+'" stroke-width="2"/><rect x="'+(x0+A)+'" y="'+y0+'" width="'+B+'" height="'+A+'" fill="#FFB84D66" stroke="'+C.ink+'"/><rect x="'+x0+'" y="'+(y0+A)+'" width="'+A+'" height="'+B+'" fill="#FFB84D66" stroke="'+C.ink+'"/><rect x="'+(x0+A)+'" y="'+(y0+A)+'" width="'+B+'" height="'+B+'" fill="#F2552C44" stroke="'+C.b+'" stroke-width="2"/>'+T(x0+A/2,y0+A/2+5,"a² = "+p.a*p.a,C.a,14)+T(x0+A+B/2,y0+A/2,"ab",C.ink,13)+T(x0+A/2,y0+A+B/2+5,"ab",C.ink,13)+T(x0+A+B/2,y0+A+B/2+5,"b²",C.b,12)},
+ out:function(p){var a=p.a,b=p.b;return[["(a + b)²","("+a+" + "+b+")² = "+(a+b)*(a+b)],["a² + 2ab + b²",a*a+" + "+2*a*b+" + "+b*b+" = "+(a*a+2*a*b+b*b)],["Error común","a² + b² = "+(a*a+b*b)+" (¡falta 2ab!)"]]},
+ q:"¿Qué parte del dibujo se pierde cuando alguien escribe (a + b)² = a² + b²?"},
+{a:"mat",g:9,id:"lin",t:"Función lineal: pendiente e intercepto",ic:"y=mx",intro:"Cambia m (qué tan inclinada) y b (dónde corta el eje y).",
+ P:[{k:"m",l:"Pendiente m",min:-3,max:3,step:1,v:2},{k:"b",l:"Intercepto b",min:-4,max:4,step:1,v:1}],
+ draw:function(p){var u=26,cx=200,cy=150,X=function(x){return cx+x*u},Y=function(y){return cy-y*u};return grid(400,300,u,cx,cy)+L([0,cy],[400,cy],C.ink,1.5)+L([cx,0],[cx,300],C.ink,1.5)+L([X(-7),Y(-7*p.m+p.b)],[X(7),Y(7*p.m+p.b)],C.a,4)+dot([X(0),Y(p.b)],C.b,7)+T(X(0)+26,Y(p.b)-8,"(0, "+p.b+")",C.b,12)},
+ out:function(p){var s=function(v){return v<0?"− "+Math.abs(v):"+ "+v};return[["Ecuación","y = "+p.m+"x "+s(p.b)],["Comportamiento",p.m>0?"crece":p.m<0?"decrece":"constante"],["Corte con el eje x",p.m==0?"no corta":"x = "+f(-p.b/p.m,2)]]},
+ q:"¿Qué pasa con la recta cuando m = 0? ¿Y cuando m es negativa?"},
+{a:"mat",g:10,id:"seno",t:"La función seno: amplitud y periodo",ic:"∿",intro:"Cambia la amplitud A y la frecuencia B en y = A·sen(Bx). Mira cómo se estira la onda.",
+ P:[{k:"A",l:"Amplitud A",min:1,max:4,step:1,v:2},{k:"B",l:"Frecuencia B",min:1,max:4,step:1,v:1}],
+ draw:function(p){var cx=30,cy=150,sx=330/(2*Math.PI),sy=28,s=L([20,cy],[390,cy],C.ink,1.5)+L([cx,20],[cx,280],C.ink,1.5),d="";for(var i=0;i<=200;i++){var x=2*Math.PI*i/200;d+=(i?"L":"M")+(cx+x*sx).toFixed(1)+" "+(cy-p.A*sy*Math.sin(p.B*x)).toFixed(1)}return s+'<path d="'+d+'" fill="none" stroke="'+C.a+'" stroke-width="4"/>'+T(cx+8,cy-p.A*sy-6,"A = "+p.A,C.b,12,"start")},
+ out:function(p){var per=360/p.B;return[["Función","y = "+p.A+"·sen("+(p.B==1?"":p.B)+"x)"],["Valor máximo / mínimo",p.A+" / −"+p.A],["Periodo",f(per,0)+"° (2π/"+p.B+")"],["Ciclos en 360°",p.B]]},
+ q:"Si B = 2, ¿cuántas veces se repite la onda entre 0° y 360°? ¿Y cómo cambia el periodo?"},
+{a:"mat",g:11,id:"parab",t:"Función cuadrática: el vértice",ic:"x²",intro:"En f(x) = ax² + bx + c, el signo de a abre la parábola hacia arriba o abajo. El vértice está en x = −b/2a.",
+ P:[{k:"a",l:"Coeficiente a",min:-3,max:3,step:1,v:1},{k:"b",l:"Coeficiente b",min:-6,max:6,step:1,v:-2},{k:"c",l:"Coeficiente c",min:-4,max:4,step:1,v:-3}],
+ draw:function(p){var u=22,cx=200,cy=170,a=p.a,X=function(x){return cx+x*u},Y=function(y){return cy-y*u},d="",pen=0;for(var i=0;i<=200;i++){var x=-9+18*i/200,y=a*x*x+p.b*x+p.c;if(Math.abs(y)>7){pen=0;continue}d+=(pen?"L":"M")+X(x).toFixed(1)+" "+Y(y).toFixed(1);pen=1}var s=grid(400,300,u,cx,cy)+L([0,cy],[400,cy],C.ink,1.5)+L([cx,0],[cx,300],C.ink,1.5)+'<path d="'+d+'" fill="none" stroke="'+C.a+'" stroke-width="4"/>';if(a){var xv=-p.b/(2*a),yv=a*xv*xv+p.b*xv+p.c;if(Math.abs(yv)<7)s+=dot([X(xv),Y(yv)],C.b,7)}return s},
+ out:function(p){if(!p.a)return[["Nota","con a = 0 ya no es cuadrática: es una recta"]];var xv=-p.b/(2*p.a),yv=p.a*xv*xv+p.b*xv+p.c,D=p.b*p.b-4*p.a*p.c;return[["Abre hacia",p.a>0?"arriba (mínimo)":"abajo (máximo)"],["Vértice","("+f(xv,2)+", "+f(yv,2)+")"],["Discriminante","b² − 4ac = "+D+(D>0?" → dos raíces":D==0?" → una raíz":" → sin raíces reales")]]},
+ q:"¿Qué debe pasar con el discriminante para que la parábola corte el eje x en dos puntos?"},
+{a:"est",g:6,id:"media",t:"Media y mediana: mueve un dato",ic:"x̄",intro:"Cambia el último dato y mira qué pasa con la media y con la mediana. ¿Cuál se mueve más?",
+ P:[{k:"x",l:"Último dato",min:1,max:60,step:1,v:8}],
+ draw:function(p){var d=[4,5,6,7,p.x],mx=Math.max(60,p.x),s="",i;for(i=0;i<5;i++)s+=BAR(40+i*68,260-d[i]*3.6,50,d[i]*3.6,i==4?C.b:C.a)+T(65+i*68,278,d[i],C.ink,12);var m=d.reduce(function(a,b){return a+b},0)/5;return s+L([20,260-m*3.6],[380,260-m*3.6],C.s,3,1)+T(370,254-m*3.6,"media",C.ink,12,"end")},
+ out:function(p){var d=[4,5,6,7,p.x],s=d.slice().sort(function(a,b){return a-b}),m=d.reduce(function(a,b){return a+b},0)/5;return[["Datos","4, 5, 6, 7, "+p.x],["Media",f(m,1)],["Mediana",s[2]]]},
+ q:"Sube el último dato a 60. ¿Qué medida cambió mucho y cuál casi no? ¿Cuál describe mejor al grupo?"},
+{a:"est",g:7,id:"bolsa",t:"Probabilidad con bolas de colores",ic:"P",intro:"Cambia cuántas bolas hay de cada color. La probabilidad es casos favorables ÷ casos posibles.",
+ P:[{k:"r",l:"Bolas rojas",min:0,max:10,step:1,v:3},{k:"a",l:"Bolas azules",min:0,max:10,step:1,v:5}],
+ draw:function(p){var t=p.r+p.a,s="",i;for(i=0;i<t&&i<20;i++){var cx=50+(i%10)*32,cy=100+Math.floor(i/10)*40;s+=dot([cx,cy],i<p.r?C.b:C.a,13)}var w=320,pr=t?p.r/t:0;return s+BAR(40,200,w,26,"#E6E9F0")+BAR(40,200,w*pr,26,C.b)+T(200,255,"P(roja) = "+Math.round(pr*100)+"%",C.ink,16)},
+ out:function(p){var t=p.r+p.a;return t?[["Casos favorables (rojas)",p.r],["Casos posibles",t],["P(roja)",p.r+"/"+t+" = "+f(p.r/t,3)],["P(azul)",p.a+"/"+t+" = "+f(p.a/t,3)]]:[["Nota","no hay bolas en la bolsa"]]},
+ q:"¿Cuántas bolas azules debes agregar para que la probabilidad de roja sea 1/4 con 3 rojas?"},
+{a:"est",g:8,id:"caja",t:"Cuartiles y diagrama de caja",ic:"▭|",intro:"Mueve los cinco valores del resumen y mira cómo se forma la caja. La caja contiene el 50 % central de los datos.",
+ P:[{k:"mn",l:"Mínimo",min:0,max:20,step:1,v:4},{k:"g1",l:"Distancia mín → Q₁",min:1,max:10,step:1,v:4},{k:"g2",l:"Distancia Q₁ → mediana",min:1,max:10,step:1,v:3},{k:"g3",l:"Distancia mediana → Q₃",min:1,max:10,step:1,v:6},{k:"g4",l:"Distancia Q₃ → máximo",min:1,max:10,step:1,v:5}],
+ draw:function(p){var v=[p.mn];v.push(v[0]+p.g1);v.push(v[1]+p.g2);v.push(v[2]+p.g3);v.push(v[3]+p.g4);var top=Math.max(50,v[4]+2),sc=330/top,X=function(x){return 35+x*sc},s=L([35,230],[365,230],C.ink,2),i;for(i=0;i<=top;i+=10)s+=T(X(i),250,i,C.ink,11);return s+L([X(v[0]),130],[X(v[1]),130],C.ink,3)+L([X(v[3]),130],[X(v[4]),130],C.ink,3)+'<rect x="'+X(v[1])+'" y="100" width="'+(X(v[3])-X(v[1]))+'" height="60" fill="#8A4FA333" stroke="#8A4FA3" stroke-width="3"/>'+L([X(v[2]),100],[X(v[2]),160],C.b,4)+L([X(v[0]),115],[X(v[0]),145],C.ink,3)+L([X(v[4]),115],[X(v[4]),145],C.ink,3)},
+ out:function(p){var v=[p.mn];v.push(v[0]+p.g1);v.push(v[1]+p.g2);v.push(v[2]+p.g3);v.push(v[3]+p.g4);return[["Mín · Q₁ · Me · Q₃ · Máx",v.join(" · ")],["Rango",v[4]-v[0]],["Rango intercuartílico (Q₃ − Q₁)",v[3]-v[1]]]},
+ q:"Haz la caja muy angosta y los bigotes largos. ¿Qué dice eso de los datos?"},
+{a:"est",g:9,id:"comb",t:"Permutaciones y combinaciones",ic:"C(n,r)",intro:"Elige n objetos y toma r. ¿Importa el orden (permutación) o no (combinación)?",
+ P:[{k:"n",l:"Total de objetos n",min:2,max:10,step:1,v:6},{k:"r",l:"Se escogen r",min:1,max:10,step:1,v:2}],
+ draw:function(p){var r=Math.min(p.r,p.n),s="",i;for(i=0;i<p.n;i++)s+=dot([40+i*34,90],i<r?C.b:C.a,14);return s+T(200,40,p.n+" objetos, se escogen "+r,C.ink,16)+T(200,180,"Cada grupo de "+r+" se puede ordenar de "+fact(r)+" formas",C.ink,15)+T(200,215,"por eso P = C × "+fact(r),C.b,15)},
+ out:function(p){var n=p.n,r=Math.min(p.r,n),P=1,i;for(i=0;i<r;i++)P*=n-i;return[["Permutaciones P(n, r)",P],["Combinaciones C(n, r)",P/fact(r)],["Relación","C = P ÷ r! = "+P+" ÷ "+fact(r)]]},
+ q:"¿Por qué C(6,2) es menor que P(6,2)? ¿Cuántas veces menor, y por qué?"},
+{a:"est",g:10,id:"corr",t:"Correlación y recta de regresión",ic:"r",intro:"Cambia la pendiente de la nube y el ruido. Observa el coeficiente de correlación r.",
+ P:[{k:"m",l:"Pendiente de la relación",min:-3,max:3,step:1,v:2},{k:"s",l:"Ruido (dispersión)",min:0,max:5,step:1,v:2}],
+ draw:function(p){var N=16,pts=[],i,sx=0,sy=0;for(i=0;i<N;i++){var x=i-7.5,nz=NOISE[i]*p.s;pts.push([x,p.m*x+nz])}var u=18,cx=200,cy=150,s=L([0,cy],[400,cy],C.g,2)+L([cx,0],[cx,300],C.g,2);var ys=pts.map(function(q){return q[1]}),mx=Math.max.apply(0,ys.map(Math.abs))||1,k=Math.min(1,125/mx);pts.forEach(function(q){s+=dot([cx+q[0]*u,cy-q[1]*u*k],C.a,6)});var L1=lin(pts);s+=L([cx-8*u,cy-(L1.a+L1.b*-8)*u*k],[cx+8*u,cy-(L1.a+L1.b*8)*u*k],C.b,3);return s},
+ out:function(p){var pts=[],i;for(i=0;i<16;i++){var x=i-7.5;pts.push([x,p.m*x+NOISE[i]*p.s])}var l=lin(pts),r=l.r;return[["Coeficiente r",isNaN(r)?"no definido (sin variación en y)":f(r,2)],["Interpretación",isNaN(r)?"—":Math.abs(r)>.8?"relación fuerte":Math.abs(r)>.5?"relación moderada":Math.abs(r)>.2?"relación débil":"casi nula"],["Recta","ŷ = "+f(l.a,2)+" + "+f(l.b,2)+"x"]]},
+ q:"Con pendiente positiva, sube el ruido al máximo. ¿Qué le pasa a r? ¿Y si la pendiente es 0?"},
+{a:"est",g:11,id:"normal",t:"La campana normal y el puntaje z",ic:"N",intro:"Mueve la media y la desviación estándar, y escoge un dato x. El puntaje z dice cuántas desviaciones está x de la media.",
+ P:[{k:"mu",l:"Media μ",min:40,max:80,step:5,v:60},{k:"sg",l:"Desviación σ",min:2,max:15,step:1,v:8},{k:"x",l:"Dato x",min:20,max:100,step:1,v:72}],
+ draw:function(p){var d="",i,sx=function(x){return 20+(x-20)*4.5},mx=1/(p.sg*Math.sqrt(2*Math.PI));for(i=0;i<=160;i++){var x=20+80*i/160,y=Math.exp(-0.5*Math.pow((x-p.mu)/p.sg,2))/(p.sg*Math.sqrt(2*Math.PI));d+=(i?"L":"M")+sx(x).toFixed(1)+" "+(250-y/mx*190*Math.min(1,mx*15)).toFixed(1)}var h=250-190*Math.min(1,mx*15);var s=L([20,250],[380,250],C.ink,2)+'<path d="'+d+'" fill="none" stroke="#8A4FA3" stroke-width="4"/>'+L([sx(p.mu),250],[sx(p.mu),h],C.g,2,1)+L([sx(p.x),250],[sx(p.x),250-Math.exp(-0.5*Math.pow((p.x-p.mu)/p.sg,2))*190*Math.min(1,mx*15)],C.b,3)+dot([sx(p.x),250],C.b,6);for(var t=20;t<=100;t+=20)s+=T(sx(t),270,t,C.ink,11);return s},
+ out:function(p){var z=(p.x-p.mu)/p.sg;return[["z = (x − μ) ÷ σ","("+p.x+" − "+p.mu+") ÷ "+p.sg+" = "+f(z,2)],["Posición",Math.abs(z)<1?"dentro de 1σ (≈68 % de los datos)":Math.abs(z)<2?"entre 1σ y 2σ":"más allá de 2σ: dato poco común"],["Respecto a la media",z>0?"por encima":z<0?"por debajo":"justo en la media"]]},
+ q:"Si σ se hace más pequeña, ¿la campana se aplana o se afila? ¿Qué le pasa al z del mismo dato x?"}
+);
+function fact(n){return n<2?1:n*fact(n-1)}
+var NOISE=[.8,-1.1,.3,1.4,-.7,.2,-1.3,.9,-.4,1.2,-.9,.5,1.1,-.6,-1,.7];
+function lin(pts){var n=pts.length,mx=0,my=0,i;pts.forEach(function(q){mx+=q[0];my+=q[1]});mx/=n;my/=n;var sxy=0,sxx=0,syy=0;pts.forEach(function(q){sxy+=(q[0]-mx)*(q[1]-my);sxx+=Math.pow(q[0]-mx,2);syy+=Math.pow(q[1]-my,2)});var b=sxy/sxx;return{b:b,a:my-b*mx,r:sxy/Math.sqrt(sxx*syy)}}
+
 window.LABS=LABS;
 })();
