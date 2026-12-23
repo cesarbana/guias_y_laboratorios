@@ -74,3 +74,11 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - `assets/practica9.js`: 24 plantillas más de Geometría (ahora 16 por grado, 96 en total).
 - 12 laboratorios nuevos (113 en total): figura en L, trapecio, pirámide, cono, ley del coseno, parábola con foco y directriz, frecuencias, comparar dispersión, principio multiplicativo, diagrama de caja, asimetría y pruebas diagnósticas (Bayes). Geometría y Estadística quedan con 6 laboratorios por grado.
 - Las fichas de repaso (con error común y paso a paso) ya cubren todas las unidades de las tres materias.
+
+## Seguridad y disponibilidad
+- Sitio estático en GitHub Pages: no tiene servidor propio que atacar; si GitHub funciona, el sitio funciona. Con el modo sin internet (PWA) los estudiantes siguen practicando aunque falle la red.
+- Los resultados viven en tablas de Supabase con RLS activado y **sin políticas**: nadie puede leerlas desde internet. Solo se entra por tres funciones (`gl_enviar`, `gl_logro`, `gl_panel`).
+- `gl_enviar` valida grado (6–11), área (mat/est/geo), puntajes coherentes y tamaños, y limita envíos (60 por estudiante y 3000 en total por hora). `gl_logro` limita insignias.
+- `gl_panel` exige la clave del docente (guardada como hash) y se bloquea 10 minutos después de 10 intentos fallidos.
+- Si Supabase falla o está pausado, los resultados quedan en cola en el navegador y se envían al reconectar.
+- Recomendado: activar verificación en dos pasos en GitHub y Supabase; no guardar apellidos ni documentos de estudiantes (solo nombre y curso).
