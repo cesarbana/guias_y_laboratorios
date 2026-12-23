@@ -69,3 +69,8 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 ## Geometría con práctica generada y 101 laboratorios (sexta tanda)
 - `assets/practica8.js`: 48 plantillas de Geometría (8 por grado). Ahora Geometría tiene, igual que Matemáticas y Estadística, **práctica rápida**, **simulacro nuevo cada vez** y **simulacro de versión fija** (`#/practica/N/geo`, `#/simulacro/N/geo`, `#/simulacro/N/geo/fijo`), repaso espaciado y constructor del docente. `#/simulacro/N` (sin área) sigue siendo el simulacro fijo del banco de la guía.
 - 18 laboratorios nuevos (101 en total): simetría, traslación, cilindro, homotecia, ley del seno, esfera, multiplicar con arreglos, plano cartesiano, cuadrado de un binomio, rectas paralelas y perpendiculares, logaritmo, límite de sen x/x, gráfico de barras, media y mediana, ruleta, percentiles, recta de regresión y promedio de dados (límite central).
+
+## Séptima tanda: más Geometría y Estadística
+- `assets/practica9.js`: 24 plantillas más de Geometría (ahora 16 por grado, 96 en total).
+- 12 laboratorios nuevos (113 en total): figura en L, trapecio, pirámide, cono, ley del coseno, parábola con foco y directriz, frecuencias, comparar dispersión, principio multiplicativo, diagrama de caja, asimetría y pruebas diagnósticas (Bayes). Geometría y Estadística quedan con 6 laboratorios por grado.
+- Las fichas de repaso (con error común y paso a paso) ya cubren todas las unidades de las tres materias.
