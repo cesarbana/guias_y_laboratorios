@@ -95,3 +95,8 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - `assets/practica10.js`: 24 plantillas más de Estadística (4 por grado).
 - `assets/pasos2.js`: ahora incluye también las 66 unidades de Matemáticas; las 135 unidades del sitio tienen «Otro ejemplo resuelto».
 - `assets/practica11.js`: 24 plantillas más de Geometría. Totales verificados: Matemáticas 109, Estadística 136 y Geometría 96 plantillas (341 en total).
+
+## Revisión de calidad (diciembre 2026)
+- Modo oscuro: corregidos glosario, tarjetas de inicio, insignias y fichas (contraste); verificación automática (axe, WCAG AA) sin fallos en 13 pantallas, claro y oscuro.
+- Laboratorios: el texto de los dibujos nunca baja de ~10 px en celular; contorno para legibilidad.
+- Usabilidad: pie de página al fondo, zonas táctiles mayores, aviso de insignia compacto, «Reiniciar avance» pide confirmación, barra superior sin recortes.

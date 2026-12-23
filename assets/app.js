@@ -40,7 +40,7 @@ var HERO='<svg class="art" viewBox="0 0 460 420" role="img" aria-label="Plano ca
 '<g class="fl fl3"><circle cx="395" cy="340" r="34" fill="none" stroke="#5FE0C8" stroke-width="3"/><path d="M395 340l24-24" stroke="#5FE0C8" stroke-width="3"/><circle cx="395" cy="340" r="4" fill="#5FE0C8"/></g>'+
 '<g font-family="Georgia,serif" font-style="italic" fill="#fff" opacity=".85"><text x="40" y="80" font-size="40">π</text><text x="395" y="70" font-size="34">Σ</text><text x="200" y="395" font-size="30">√x</text><text x="345" y="268" font-size="22" fill="#FFB84D">f(x)=x²</text></g></svg>';
 var IL={
- mat:'<svg class="il" viewBox="0 0 220 160" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 130H200M40 20V140" opacity=".5"/><path d="M40 120C80 120 90 40 120 60S170 30 200 20" stroke="#FFB84D" stroke-width="5"/></g><g fill="#fff"><circle cx="120" cy="60" r="6"/><circle cx="80" cy="95" r="5" opacity=".7"/></g><text x="130" y="110" fill="#fff" font-size="30" font-family="Georgia,serif" font-style="italic" opacity=".9">x² + 2x</text></svg>',
+ mat:'<svg class="il" viewBox="0 0 220 160" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 130H200M40 20V140" opacity=".5"/><path d="M40 120C80 120 90 40 120 60S170 30 200 20" stroke="#FFB84D" stroke-width="5"/></g><g fill="#fff"><circle cx="120" cy="60" r="6"/><circle cx="80" cy="95" r="5" opacity=".7"/></g><text x="112" y="110" fill="#fff" font-size="26" font-family="Georgia,serif" font-style="italic" opacity=".9">x² + 2x</text></svg>',
  est:'<svg class="il" viewBox="0 0 220 160" aria-hidden="true"><g fill="rgba(255,255,255,.28)" stroke="#fff" stroke-width="2.5"><rect x="40" y="90" width="26" height="50" rx="4"/><rect x="74" y="55" width="26" height="85" rx="4"/><rect x="108" y="30" width="26" height="110" rx="4" fill="#FFB84D" stroke="#FFB84D"/><rect x="142" y="70" width="26" height="70" rx="4"/></g><path d="M30 140H190" stroke="#fff" stroke-width="3"/><path d="M40 70l34-28 34-14 34 30" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="108" cy="28" r="5" fill="#F2552C"/></svg>',
  geo:'<svg class="il" viewBox="0 0 220 160" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M30 130L100 30l60 100z" fill="rgba(255,255,255,.22)"/><circle cx="160" cy="70" r="38" stroke="#FFB84D" stroke-width="4"/><path d="M100 30L160 70" stroke-dasharray="5 5" opacity=".7"/></g><path d="M48 106a26 26 0 0 0 10 24" fill="none" stroke="#FFB84D" stroke-width="3"/><circle cx="100" cy="30" r="5" fill="#F2552C"/></svg>'
 };
@@ -103,7 +103,7 @@ function panel(g,a){
     document.getElementById("ring").innerHTML='<svg viewBox="0 0 70 70" aria-hidden="true"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" cx="35" cy="35" r="28" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p))+'"/></svg><div><b>'+Math.round(p*100)+'%</b><span>'+n+' de '+all.length+' listas</span></div>'}
   prog();
   el.querySelectorAll(".unit").forEach(function(u){u.querySelector("input").onchange=function(ev){ls(u.dataset.id,ev.target.checked?"1":null);u.classList.toggle("done",ev.target.checked);prog()}});
-  document.getElementById("rs").onclick=function(){all.forEach(function(u){ls(uid(g,a,u),null)});panel(g,a)};
+  (function(){var rs=document.getElementById("rs"),t;rs.onclick=function(){if(!rs.dataset.ok){rs.dataset.ok="1";rs.textContent="¿Seguro? Pulsa otra vez para borrar tu avance";t=setTimeout(function(){delete rs.dataset.ok;rs.textContent="Reiniciar avance"},4000);return}clearTimeout(t);all.forEach(function(u){ls(uid(g,a,u),null)});panel(g,a)}})();
 }
 
 /* ===== Simulacro en pantalla ===== */
@@ -183,16 +183,18 @@ function simulacro(g,area,kind,fijo,custom){
 }
 
 /* ===== Laboratorios interactivos ===== */
+/* Texto de los dibujos: mínimo ~10.5 px en pantalla (en celular el SVG se reduce) */
+function fixText(sv){var w=sv.getBoundingClientRect().width;if(!w)return;var k=w/400;if(k>=.95)return;sv.querySelectorAll("text").forEach(function(t){var fs=parseFloat(t.getAttribute("font-size"))||11;if(fs*k<10.5)t.style.fontSize=(10.5/k)+"px"})}
 function labPage(g,id){BG.lab(g,id);
   var Lb=(window.LABS||[]).filter(function(x){return x.g==g&&x.id==id})[0];if(!Lb){location.hash="#/";return}var ar=Lb.a||"geo";
   nav(g);document.title=Lb.t+" · Guías y laboratorios";
   var back="#/grado-"+g+"/"+ar,p={};Lb.P.forEach(function(q){p[q.k]=q.v});
   main.innerHTML='<section class="gb" data-a="'+ar+'"><div class="wrap gb-in"><div><div class="crumb"><a href="#/">Inicio</a> / <a href="'+back+'">Grado '+g+'.°</a> / Laboratorio</div><h1><small>Laboratorio interactivo</small>'+esc(Lb.t)+'</h1></div></div><div class="bignum" aria-hidden="true">'+Lb.ic+'</div></section>'+
-  '<div class="wrap"><div class="qwrap" data-ar="'+ar+'"><div class="qcard"><p class="qlead" style="margin-top:0">'+esc(Lb.intro)+'</p><div class="labgrid"><div class="labsvg"><svg id="lsv" viewBox="0 0 400 300" role="img" aria-label="Dibujo interactivo"></svg></div><div class="labctl">'+
+  '<div class="wrap"><div class="qwrap" data-ar="'+ar+'"><div class="qcard"><p class="qlead" style="margin-top:0">'+esc(Lb.intro)+'</p><div class="labgrid"><div class="labsvg"><svg id="lsv" viewBox="0 0 400 300" role="img" aria-label="Dibujo interactivo: '+esc(Lb.t)+'"></svg></div><div class="labctl">'+
   Lb.P.map(function(q){return'<label class="sl"><span>'+esc(q.l)+' <b id="v_'+q.k+'"></b></span><input type="range" id="r_'+q.k+'" min="'+q.min+'" max="'+q.max+'" step="'+q.step+'" value="'+q.v+'"></label>'}).join("")+
-  '<div id="lout" class="lout"></div></div></div><div class="fb good" style="margin-top:18px"><b>Piensa:</b> '+esc(Lb.q)+'</div><div class="qnav"><a class="ghost" href="'+back+'">← Volver a las guías</a>'+(ar==="geo"?(window.SIMS&&window.SIMS[g]?'<a class="cta" href="#/simulacro/'+g+'">Probar el simulacro '+ARROW+'</a>':'<span></span>'):'<a class="cta" href="#/practica/'+g+'/'+ar+'">Practicar este tema '+ARROW+'</a>')+'</div></div></div></div>';
+  '<div id="lout" class="lout" aria-live="polite"></div></div></div><div class="fb good" style="margin-top:18px"><b>Piensa:</b> '+esc(Lb.q)+'</div><div class="qnav"><a class="ghost" href="'+back+'">← Volver a las guías</a>'+(ar==="geo"?(window.SIMS&&window.SIMS[g]?'<a class="cta" href="#/simulacro/'+g+'">Probar el simulacro '+ARROW+'</a>':'<span></span>'):'<a class="cta" href="#/practica/'+g+'/'+ar+'">Practicar este tema '+ARROW+'</a>')+'</div></div></div></div>';
   function upd(){Lb.P.forEach(function(q){p[q.k]=+document.getElementById("r_"+q.k).value;document.getElementById("v_"+q.k).textContent=String(p[q.k]).replace(".",",")});
-    document.getElementById("lsv").innerHTML=Lb.draw(p);
+    var sv=document.getElementById("lsv");sv.innerHTML=Lb.draw(p);fixText(sv);
     document.getElementById("lout").innerHTML=Lb.out(p).map(function(o){return'<div><small>'+esc(o[0])+'</small><b>'+esc(String(o[1]))+'</b></div>'}).join("")}
   Lb.P.forEach(function(q){document.getElementById("r_"+q.k).oninput=upd});upd();window.scrollTo(0,0);
 }
