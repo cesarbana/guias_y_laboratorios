@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12203B">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guías y laboratorios · Matemáticas, Estadística y Geometría · 6.° a 11.°</title>
 <meta name="description" content="Guías, laboratorios, bancos de ejercicios, simulacros y tomos completos de Matemáticas, Estadística y Geometría para los grados 6.° a 11.°.">
@@ -51,5 +53,6 @@
 <script src="assets/practica5.js"></script>
 <script src="assets/fichas.js"></script>
 <script src="assets/app.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 </body>
 </html>

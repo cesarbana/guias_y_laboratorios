@@ -30,3 +30,9 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - Ahora hay 60 laboratorios: Geometría, Matemáticas y Estadística en cada grado de 6.° a 11.° (12 de Matemáticas y 6 de Estadística nuevos).
 - **Constructor de simulacros del docente** (`#/constructor`): se generan 24 propuestas por grado y área, se marcan las preguntas deseadas (con «↻ Cambiar» para otra versión) y se crea un enlace `#/examen/grado/area/código/título`. Quien abre el enlace ve exactamente esas preguntas, en modo examen.
 - Salvedad: el enlace no es un examen seguro (las respuestas pueden deducirse del código de la página) y los resultados solo se guardan si se activa Google Sheets (`docs/resultados.md`).
+
+## Ruta adaptativa, repaso espaciado, panel del docente y modo sin internet
+- **Repaso espaciado** (`#/repaso`): las preguntas falladas vuelven a los 1, 2, 5 y 10 días. Todo se guarda en el navegador.
+- **Tu ruta de hoy** (inicio): sugiere el repaso pendiente y la competencia más débil.
+- **Panel del docente** (`#/panel`): preguntas más falladas, promedio por grado/área, estudiantes y últimos intentos. Datos en Supabase (tablas `gl_resultados`, `gl_claves`; funciones `gl_enviar` y `gl_panel`; RLS activado sin políticas, solo se accede por esas funciones). La clave del docente se guarda como hash SHA-256 en `gl_claves`. Los estudiantes se identifican por el nombre/curso que escriben.
+- **Sin internet** (PWA): `manifest.webmanifest` + `sw.js` guardan el sitio la primera vez. Si se agregan archivos nuevos, regenerar la lista en `sw.js` y subir la versión `V`.

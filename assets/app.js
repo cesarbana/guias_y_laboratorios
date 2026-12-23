@@ -58,7 +58,7 @@ function home(){
    '<div class="sbox">'+SEARCH+'<input class="search" id="q" type="search" placeholder="¿Qué tema buscas? Fracciones, Pitágoras, probabilidad…" aria-label="Buscar un tema" autocomplete="off"></div><div id="res" class="res" aria-live="polite"></div>'+
    '<div class="stats"><div class="stat"><b>'+GR.length+'</b><span>grados</span></div><div class="stat"><b>'+units+'</b><span>unidades y guías</span></div><div class="stat"><b>'+tot+'</b><span>archivos para estudiar</span></div></div>'+
    '</div><div>'+HERO+'</div></div></section>'+
-  '<div class="wrap"><section class="sec"><div class="sec-h rv"><h2>Tres áreas, un mismo camino</h2><p>Cada área tiene su propio color y su ruta por grado.</p></div><div class="areas">'+
+  '<div class="wrap">'+repasoCard()+'<section class="sec"><div class="sec-h rv"><h2>Tres áreas, un mismo camino</h2><p>Cada área tiene su propio color y su ruta por grado.</p></div><div class="areas">'+
    KEYS.map(function(a){var n=0;GR.forEach(function(g){n+=unitsOf(g,a).length});return'<a class="area rv" data-a="'+a+'" href="#/grado-6/'+a+'">'+IL[a]+'<h3>'+AREAS[a].n+'</h3><p>'+AREAS[a].d+'</p><div class="go"><span><b>'+n+'</b> unidades</span><span>Entrar '+ARROW+'</span></div></a>'}).join("")+'</div></section>'+
   '<section class="sec"><div class="sec-h rv"><h2>Elige tu grado</h2><p>Dentro de cada grado encontrarás las tres áreas.</p></div><div class="grades">'+
    GR.map(function(g){var n=0;KEYS.forEach(function(a){n+=unitsOf(g,a).length});var d=KEYS.map(function(a){return'<i style="--c:'+AREAS[a].c+'"></i>'}).join("");return'<a class="gcard rv" href="#/grado-'+g+'/mat"><span class="n">'+g+'<sup>.°</sup></span><small>'+n+' unidades</small><div class="dots">'+d+'</div></a>'}).join("")+'</div></section>'+
@@ -110,12 +110,14 @@ function panel(g,a){
 var AN={mat:"Matemáticas",est:"Estadística",geo:"Geometría"};
 var LV=["","Básico","Medio","Alto","Reto"];
 function tabl(tb){if(!tb)return"";return'<div class="qtbl"><table><thead><tr>'+tb[0].map(function(c){return'<th>'+esc(String(c))+'</th>'}).join("")+'</tr></thead><tbody>'+tb.slice(1).map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(String(c))+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
-function sendRes(area,g,titulo,ok,N,byC){
+function sendRes(area,g,titulo,ok,N,byC,items,ans){
+  try{if(window.CFG&&CFG.sb&&ls("mat:alumno")){var c={};Object.keys(byC).forEach(function(k){c[k]=[byC[k].a,byC[k].t]});
+    fetch(CFG.sb.url+"/rest/v1/rpc/gl_enviar",{method:"POST",headers:{"Content-Type":"application/json",apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key},keepalive:true,body:JSON.stringify({p_alumno:ls("mat:alumno"),p_grado:+g,p_area:area,p_actividad:titulo,p_aciertos:ok,p_total:N,p_comp:c,p_preguntas:(items||[]).map(function(it,k){return{t:String(it.t||"").slice(0,110),ok:ans[k]===it.ok}})})}).catch(function(){})}}catch(e){}
   try{if(!window.CFG||!CFG.endpoint)return;var nm=ls("mat:alumno");if(!nm)return;
     fetch(CFG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({alumno:nm,area:area,grado:g,actividad:titulo,aciertos:ok,total:N,porcentaje:Math.round(100*ok/N),competencias:Object.keys(byC).map(function(k){return k+": "+byC[k].a+"/"+byC[k].t}).join(" | ")})})}catch(e){}
 }
 function simulacro(g,area,kind,fijo,custom){
-  area=area||"geo";var isSim=(kind==="simulacro"||!!custom)&&area!=="geo";var S=custom?{titulo:custom.titulo,items:custom.items,sim:true,intro:" preguntas escogidas por tu profesor. Usa lápiz y papel."}:area==="geo"?(window.SIMS&&window.SIMS[g]):{titulo:(isSim?"Simulacro"+(fijo?" (versión fija)":""):"Práctica")+" · "+(area==="mat"?"Matemáticas":"Estadística")+" "+g+".°",gen:function(n){return isSim?(fijo?window.PRACT_SIM_FIX(g,area):window.PRACT_SIM(g,area,20)):window.PRACT(g,area,n||8)},sim:isSim};if(!S||(area!=="geo"&&!(window.PRACT_OK&&PRACT_OK(g,area)))){location.hash="#/";return}
+  area=area||"geo";var isSim=(kind==="simulacro"||!!custom)&&area!=="geo";var S=custom?{titulo:custom.titulo,items:custom.items,sim:true,intro:custom.intro||" preguntas escogidas por tu profesor. Usa lápiz y papel."}:area==="geo"?(window.SIMS&&window.SIMS[g]):{titulo:(isSim?"Simulacro"+(fijo?" (versión fija)":""):"Práctica")+" · "+(area==="mat"?"Matemáticas":"Estadística")+" "+g+".°",gen:function(n){return isSim?(fijo?window.PRACT_SIM_FIX(g,area):window.PRACT_SIM(g,area,20)):window.PRACT(g,area,n||8)},sim:isSim};if(!S||(area!=="geo"&&!(window.PRACT_OK&&PRACT_OK(g,area)))){location.hash="#/";return}
   nav(g);document.title="Simulacro "+g+".° · Guías y laboratorios";
   var cnt=8,t0=0,items=S.items||S.gen(cnt),N=items.length,ans=[],mode="practica",i=0,checked=[],bk="mat:sim:"+area+g+":best";
   var back="#/grado-"+g+"/"+area;
@@ -126,7 +128,7 @@ function simulacro(g,area,kind,fijo,custom){
     shell('<div class="qcard"><h2>'+esc(S.titulo)+'</h2><p class="qlead">'+N+(S.intro?S.intro:S.sim?' problemas de dificultad creciente, con contexto y varios pasos. '+(fijo?'Es siempre el mismo simulacro, para comparar resultados entre estudiantes o cursos.':'Son nuevos cada vez.')+' Usa lápiz y papel; tiempo sugerido: 60 minutos.':S.gen?' ejercicios nuevos cada vez, con números al azar. Usa lápiz y papel.':' preguntas tipo Saber, con una sola respuesta correcta. Puedes usar lápiz y papel.')+(best?' <b>Tu mejor resultado: '+best+' de '+N+'.</b>':'')+'</p>'+
     '<div class="modes"><label class="mode"><input type="radio" name="m" value="practica" checked><span><b>Práctica</b>Te digo si acertaste y por qué, pregunta por pregunta.</span></label>'+
     '<label class="mode"><input type="radio" name="m" value="examen"><span><b>Examen</b>Ves el resultado completo al final, como en la prueba real.</span></label></div>'+
-    (S.gen&&!S.sim?'<label class="fld">Cantidad de ejercicios <select id="cnt"><option>8</option><option>15</option><option>20</option></select></label>':'')+(window.CFG&&CFG.endpoint?'<label class="fld">Tu nombre y curso (para que tu profesor vea tu resultado) <input id="nm" type="text" maxlength="60" placeholder="Ej.: Ana P. · 9A" value="'+esc(ls("mat:alumno")||"")+'"></label>':'')+'<button class="cta" id="go" type="button">Empezar '+ARROW+'</button></div>');
+    (S.gen&&!S.sim?'<label class="fld">Cantidad de ejercicios <select id="cnt"><option>8</option><option>15</option><option>20</option></select></label>':'')+(window.CFG&&(CFG.endpoint||CFG.sb)?'<label class="fld">Tu nombre y curso (para que tu profesor vea tu resultado) <input id="nm" type="text" maxlength="60" placeholder="Ej.: Ana P. · 9A" value="'+esc(ls("mat:alumno")||"")+'"></label>':'')+'<button class="cta" id="go" type="button">Empezar '+ARROW+'</button></div>');
     var sc=document.getElementById("cnt");if(sc){sc.value=String(cnt);sc.onchange=function(){cnt=+sc.value;items=S.gen(cnt);N=items.length}}
     document.getElementById("go").onclick=function(){t0=Date.now();var nm=document.getElementById("nm");if(nm){ls("mat:alumno",nm.value.trim())}mode=document.querySelector('input[name=m]:checked').value;ans=[];checked=[];i=0;ask()};
   }
@@ -150,7 +152,7 @@ function simulacro(g,area,kind,fijo,custom){
   }
   function result(){
     var ok=0,byC={},byL={};items.forEach(function(it,k){var r=ans[k]===it.ok;if(r)ok++;[[byC,it.comp],[byL,LV[it.lv]]].forEach(function(p){var o=p[0][p[1]]=p[0][p[1]]||{a:0,t:0};o.t++;if(r)o.a++})});
-    var pct=Math.round(100*ok/N),C=2*Math.PI*52,best=+(ls(bk)||0);sendRes(area,g,S.titulo,ok,N,byC);if(ok>best)ls(bk,String(ok));
+    var pct=Math.round(100*ok/N),C=2*Math.PI*52,best=+(ls(bk)||0);sendRes(area,g,S.titulo,ok,N,byC,items,ans);SR.after(items,ans,g,area,custom,byC);if(ok>best)ls(bk,String(ok));
     var msg=pct>=80?"¡Excelente! Dominas muy bien estos temas.":pct>=60?"Vas bien. Repasa las preguntas que fallaste.":pct>=40?"Hay temas por reforzar. Vuelve a las guías y practica.":"Necesitas repasar. Empieza por las guías y vuelve a intentarlo.";
     function bars(o){return Object.keys(o).map(function(k){var v=o[k],p=Math.round(100*v.a/v.t);return'<div class="brow"><span>'+esc(k)+'</span><div class="bt"><i style="width:'+p+'%"></i></div><b>'+v.a+'/'+v.t+'</b></div>'}).join("")}
     var rev=items.map(function(it,k){var r=ans[k]===it.ok,ch=it.o.filter(function(o){return o.l===ans[k]})[0];
@@ -175,6 +177,41 @@ function labPage(g,id){
     document.getElementById("lsv").innerHTML=Lb.draw(p);
     document.getElementById("lout").innerHTML=Lb.out(p).map(function(o){return'<div><small>'+esc(o[0])+'</small><b>'+esc(String(o[1]))+'</b></div>'}).join("")}
   Lb.P.forEach(function(q){document.getElementById("r_"+q.k).oninput=upd});upd();window.scrollTo(0,0);
+}
+
+/* ===== Repaso espaciado y ruta adaptativa (todo en el navegador) ===== */
+var SR={
+  DAY:86400000,STEP:[1,2,5,10],
+  load:function(){try{return JSON.parse(ls("mat:rep")||"[]")}catch(e){return[]}},
+  save:function(l){ls("mat:rep",JSON.stringify(l.slice(0,80)))},
+  key:function(g,a,it){return g+a+"|"+String(it.t).slice(0,80)},
+  after:function(items,ans,g,area,custom,byC){
+    if(area==="geo")return;var l=SR.load(),now=Date.now();
+    items.forEach(function(it,k){var ky=(it.g||g)+(it.a||area)+"|"+String(it.t).slice(0,80),ix=-1,j;for(j=0;j<l.length;j++)if(l[j].k===ky)ix=j;var ok=ans[k]===it.ok;
+      if(ix<0){if(!ok)l.push({k:ky,g:it.g||g,a:it.a||area,s:0,d:now+SR.DAY,q:{t:it.t,o:it.o,ok:it.ok,ex:it.ex,lv:it.lv,comp:it.comp,tb:it.tb}})}
+      else if(ok){l[ix].s++;if(l[ix].s>=SR.STEP.length)l.splice(ix,1);else l[ix].d=now+SR.STEP[l[ix].s]*SR.DAY}
+      else{l[ix].s=0;l[ix].d=now+SR.DAY}});
+    SR.save(l);
+    var st={};try{st=JSON.parse(ls("mat:stats")||"{}")}catch(e){}
+    Object.keys(byC).forEach(function(c){var o=st[c]=st[c]||{a:0,t:0};o.a+=byC[c].a;o.t+=byC[c].t;if(o.t>60){o.a*=.6;o.t*=.6}});
+    st._g=g;st._area=area;ls("mat:stats",JSON.stringify(st))
+  },
+  due:function(){var n=Date.now();return SR.load().filter(function(r){return r.d<=n})},
+  ruta:function(){var st={};try{st=JSON.parse(ls("mat:stats")||"{}")}catch(e){}var w=null,wp=2;
+    Object.keys(st).forEach(function(c){if(c[0]==="_"||st[c].t<4)return;var p=st[c].a/st[c].t;if(p<wp){wp=p;w=c}});
+    return w?{comp:w,pct:Math.round(100*wp),g:st._g,area:st._area}:null}
+};
+function repasoCard(){
+  var d=SR.due().length,r=SR.ruta(),pend=SR.load().length;if(!d&&!r&&!pend)return"";
+  return'<section class="sec"><div class="sec-h rv"><h2>Tu ruta de hoy</h2><p>Se arma sola con lo que has practicado en este navegador.</p></div><div class="ruta">'+
+   (d?'<a class="rcard" href="#/repaso"><b>Repaso del día</b><span>'+d+' pregunta'+(d>1?'s':'')+' que fallaste y toca volver a ver</span></a>':(pend?'<div class="rcard off"><b>Repaso al día</b><span>Tus preguntas falladas volverán a aparecer en 1, 2, 5 y 10 días.</span></div>':''))+
+   (r?'<a class="rcard" href="#/practica/'+r.g+'/'+r.area+'"><b>Refuerza: '+esc(r.comp)+'</b><span>Vas en '+r.pct+' % en esta competencia. Haz una práctica rápida de '+r.g+'.° ('+AN[r.area]+')</span></a>':'')+
+  '</div></section>'}
+function repaso(){
+  nav(null);var due=SR.due();
+  if(!due.length){main.innerHTML='<div class="wrap"><div class="qcard" style="margin:30px auto;max-width:640px"><h2>Repaso del día</h2><p class="qlead">No tienes preguntas pendientes. Cuando falles alguna en una práctica o simulacro, volverá aquí a los 1, 2, 5 y 10 días.</p><a class="cta" href="#/">Volver al inicio</a></div></div>';return}
+  var by=due[0],its=due.slice(0,10).map(function(r,i){var q=JSON.parse(JSON.stringify(r.q));q.n=i+1;q.g=r.g;q.a=r.a;return q});
+  simulacro(by.g,by.a,"practica",false,{titulo:"Repaso del día",items:its,intro:" preguntas que fallaste antes. Si ahora aciertas, tardarán más en volver."})
 }
 
 /* ===== Constructor de simulacros para docentes ===== */
@@ -208,7 +245,28 @@ function constructor(){
   draw();
 }
 
-function route(){var ex=location.hash.match(/^#\/examen\/(\d+)\/(\w+)\/([\w.\-]+)(?:\/(.+))?/);if(ex){var its=buildFrom(ex[1],ex[2],ex[3]);if(!its.length){location.hash="#/";return}simulacro(ex[1],ex[2],"simulacro",false,{titulo:ex[4]?decodeURIComponent(ex[4]):"Simulacro",items:its});return}if(/^#\/constructor/.test(location.hash)){constructor();return}var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
+function panel(){
+  nav(null);document.title="Panel del docente · Guías y laboratorios";
+  main.innerHTML='<div class="wrap"><div class="qwrap" id="pw" style="margin-top:24px"></div></div>';var pw=document.getElementById("pw");
+  if(!(window.CFG&&CFG.sb)){pw.innerHTML='<div class="qcard"><h2>Panel del docente</h2><p class="qlead">Aún no está conectada la base de datos.</p></div>';return}
+  var clave=ls("mat:clave")||"";
+  function ask(){pw.innerHTML='<div class="qcard"><h2>Panel del docente</h2><p class="qlead">Escribe tu clave de docente para ver los resultados de tus estudiantes.</p><label class="fld">Clave <input id="pk" type="password" autocomplete="off"></label><button class="cta" id="pg" type="button" style="margin-top:12px">Entrar</button><p id="pe" class="qlead"></p></div>';
+    document.getElementById("pg").onclick=function(){clave=document.getElementById("pk").value.trim();load()}}
+  function load(){fetch(CFG.sb.url+"/rest/v1/rpc/gl_panel",{method:"POST",headers:{"Content-Type":"application/json",apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key},body:JSON.stringify({p_clave:clave})}).then(function(r){return r.json()}).then(function(d){
+      if(!d||d.message){ls("mat:clave",null);ask();var e=document.getElementById("pe");if(e)e.textContent="Clave incorrecta.";return}
+      ls("mat:clave",clave);show(d)}).catch(function(){pw.innerHTML='<div class="qcard"><p class="qlead">No se pudo conectar. Revisa tu internet.</p></div>'})}
+  function tb(h,rows){return'<div class="qtbl"><table><thead><tr>'+h.map(function(c){return'<th>'+c+'</th>'}).join("")+'</tr></thead><tbody>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(String(c))+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+h.length+'">Sin datos todavía</td></tr>')+'</tbody></table></div>'}
+  function show(d){var f=function(s){return s?new Date(s).toLocaleDateString("es-CO"):""};
+    pw.innerHTML='<div class="qcard"><h2>Panel del docente</h2><p class="qlead"><b>'+d.total+'</b> intentos · <b>'+d.alumnos+'</b> estudiantes. <a href="#/constructor">Crear simulacro</a> · <button class="linkb" id="pout" type="button" style="margin:0">Salir</button></p></div>'+
+    '<div class="qcard" style="margin-top:12px"><h3>Preguntas más falladas</h3><p class="qlead">Úsalo para decidir qué reforzar en clase (mínimo 2 respuestas).</p>'+tb(["Pregunta","Respuestas","% de fallo"],d.fallos.map(function(x){return[x.t,x.veces,Math.round(100*x.fallos/x.veces)+" %"]}))+'</div>'+
+    '<div class="qcard" style="margin-top:12px"><h3>Por grado y área</h3>'+tb(["Grado","Área","Intentos","% acierto"],d.porGrado.map(function(x){return[x.grado+".°",AN[x.area],x.intentos,x.pct+" %"]}))+'</div>'+
+    '<div class="qcard" style="margin-top:12px"><h3>Estudiantes (de menor a mayor %)</h3>'+tb(["Estudiante","Intentos","% acierto","Último"],d.porAlumno.map(function(x){return[x.alumno,x.intentos,x.pct+" %",f(x.ultimo)]}))+'</div>'+
+    '<div class="qcard" style="margin-top:12px"><h3>Últimos intentos</h3>'+tb(["Estudiante","Actividad","Resultado","Fecha"],d.recientes.map(function(x){return[x.alumno,x.actividad,x.aciertos+"/"+x.total,f(x.creado)]}))+'</div>';
+    document.getElementById("pout").onclick=function(){ls("mat:clave",null);clave="";ask()}}
+  if(clave)load();else ask()
+}
+
+function route(){var ex=location.hash.match(/^#\/examen\/(\d+)\/(\w+)\/([\w.\-]+)(?:\/(.+))?/);if(ex){var its=buildFrom(ex[1],ex[2],ex[3]);if(!its.length){location.hash="#/";return}simulacro(ex[1],ex[2],"simulacro",false,{titulo:ex[4]?decodeURIComponent(ex[4]):"Simulacro",items:its});return}if(/^#\/constructor/.test(location.hash)){constructor();return}if(/^#\/panel/.test(location.hash)){panel();return}if(/^#\/repaso/.test(location.hash)){repaso();return}var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 var th=document.getElementById("theme");
 var cur=ls("mat:theme");if(cur)document.documentElement.setAttribute("data-theme",cur);
