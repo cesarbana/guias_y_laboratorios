@@ -257,3 +257,4 @@ a.rcard{border-left:5px solid #0C8C8C}a.rcard:hover{transform:translateY(-2px)}.
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#12203B;color:#fff;border-radius:14px;padding:12px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:tin .35s ease;transition:opacity .5s}
 .toast span{font-size:1.8rem}.toast.out{opacity:0}@keyframes tin{from{transform:translate(-50%,20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}}
+.hintbox{margin:10px 0 0}.hintbox p{background:#fff7e0;border-left:4px solid #F2B134;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.92rem}

@@ -107,6 +107,14 @@ function panel(g,a){
 }
 
 /* ===== Simulacro en pantalla ===== */
+var HINT={"Planteamiento y resolución de problemas":"Lee de nuevo y subraya los datos. ¿Qué te piden y qué operación conecta los datos con eso?","Comunicación, representación y modelación":"Dibuja o escribe una tabla o una expresión con los datos. Ponerlo en otra forma suele aclarar el camino.","Razonamiento y argumentación":"Prueba cada opción: ¿cuál puedes justificar? Descarta primero las que contradicen algún dato."};
+function hintsOf(it){var h=[HINT[it.comp]||"Lee con calma y organiza los datos."],ex=String(it.ex||""),c=ex.length;
+  [/ Respuesta/,/ luego/,/ →/,/=[^=]*=/,/\. /].forEach(function(r){var x=ex.search(r);if(x>8&&x<c)c=x});
+  var p=ex.slice(0,c).replace(/[\s,:;=]+$/,"");
+  if(c<ex.length&&p.length>=8){var nums=function(s){return String(s).replace(/(\d)\.(\d{3})/g,"$1$2").match(/\d+(?:,\d+)?/g)||[]},qn=nums(it.t+" "+JSON.stringify(it.tb||"")),pn=nums(p),good=true;
+    it.o.forEach(function(o){if(o.l===it.ok)nums(o.t).forEach(function(x){if(qn.indexOf(x)<0&&pn.indexOf(x)>-1)good=false})});
+    if(good)h.push("Piensa en este paso: "+p+" …")}
+  return h}
 var AN={mat:"Matemáticas",est:"Estadística",geo:"Geometría"};
 var LV=["","Básico","Medio","Alto","Reto"];
 function tabl(tb){if(!tb)return"";return'<div class="qtbl"><table><thead><tr>'+tb[0].map(function(c){return'<th>'+esc(String(c))+'</th>'}).join("")+'</tr></thead><tbody>'+tb.slice(1).map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(String(c))+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
@@ -119,7 +127,7 @@ function sendRes(area,g,titulo,ok,N,byC,items,ans){
 function simulacro(g,area,kind,fijo,custom){
   area=area||"geo";var isSim=(kind==="simulacro"||!!custom)&&area!=="geo";var S=custom?{titulo:custom.titulo,items:custom.items,sim:true,intro:custom.intro||" preguntas escogidas por tu profesor. Usa lápiz y papel."}:area==="geo"?(window.SIMS&&window.SIMS[g]):{titulo:(isSim?"Simulacro"+(fijo?" (versión fija)":""):"Práctica")+" · "+(area==="mat"?"Matemáticas":"Estadística")+" "+g+".°",gen:function(n){return isSim?(fijo?window.PRACT_SIM_FIX(g,area):window.PRACT_SIM(g,area,20)):window.PRACT(g,area,n||8)},sim:isSim};if(!S||(area!=="geo"&&!(window.PRACT_OK&&PRACT_OK(g,area)))){location.hash="#/";return}
   nav(g);document.title="Simulacro "+g+".° · Guías y laboratorios";
-  var cnt=8,t0=0,items=S.items||S.gen(cnt),N=items.length,ans=[],mode="practica",i=0,checked=[],bk="mat:sim:"+area+g+":best";
+  var hn=[],cnt=8,t0=0,items=S.items||S.gen(cnt),N=items.length,ans=[],mode="practica",i=0,checked=[],bk="mat:sim:"+area+g+":best";
   var back="#/grado-"+g+"/"+area;
   function shell(inner){main.innerHTML='<section class="gb" data-a="'+area+'"><div class="wrap gb-in"><div><div class="crumb"><a href="#/">Inicio</a> / <a href="'+back+'">Grado '+g+'.°</a> / '+(area==="geo"||isSim?"Simulacro":"Práctica")+'</div><h1><small>'+AN[area]+'</small>'+(area==="geo"||isSim?"Simulacro ":"Práctica ")+g+'.°</h1></div></div><div class="bignum" aria-hidden="true">?</div></section><div class="wrap"><div class="qwrap" id="qw" data-ar="'+area+'">'+inner+'</div></div>';window.scrollTo(0,0)}
   function intro(){
@@ -130,7 +138,7 @@ function simulacro(g,area,kind,fijo,custom){
     '<label class="mode"><input type="radio" name="m" value="examen"><span><b>Examen</b>Ves el resultado completo al final, como en la prueba real.</span></label></div>'+
     (S.gen&&!S.sim?'<label class="fld">Cantidad de ejercicios <select id="cnt"><option>8</option><option>15</option><option>20</option></select></label>':'')+(window.CFG&&(CFG.endpoint||CFG.sb)?'<label class="fld">Tu nombre y curso (para que tu profesor vea tu resultado) <input id="nm" type="text" maxlength="60" placeholder="Ej.: Ana P. · 9A" value="'+esc(ls("mat:alumno")||"")+'"></label>':'')+'<button class="cta" id="go" type="button">Empezar '+ARROW+'</button></div>');
     var sc=document.getElementById("cnt");if(sc){sc.value=String(cnt);sc.onchange=function(){cnt=+sc.value;items=S.gen(cnt);N=items.length}}
-    document.getElementById("go").onclick=function(){t0=Date.now();var nm=document.getElementById("nm");if(nm){ls("mat:alumno",nm.value.trim())}mode=document.querySelector('input[name=m]:checked').value;ans=[];checked=[];i=0;ask()};
+    document.getElementById("go").onclick=function(){t0=Date.now();var nm=document.getElementById("nm");if(nm){ls("mat:alumno",nm.value.trim())}mode=document.querySelector('input[name=m]:checked').value;ans=[];checked=[];hn=[];i=0;ask()};
   }
   function ask(){
     var it=items[i],locked=mode==="practica"&&checked[i];
@@ -140,12 +148,14 @@ function simulacro(g,area,kind,fijo,custom){
        return'<button type="button" role="radio" aria-checked="'+(ans[i]===o.l)+'" class="'+cls+'" data-l="'+o.l+'"'+(locked?" disabled":"")+'><b>'+o.l+'</b><span>'+esc(o.t)+'</span></button>'}).join("")+'</div>';
     if(locked){var okk=ans[i]===it.ok,chosen=it.o.filter(function(o){return o.l===ans[i]})[0];
       h+='<div class="fb '+(okk?"good":"nope")+'"><b>'+(okk?"¡Correcto!":"No es esa.")+'</b> '+(okk?"":'Elegiste <b>'+ans[i]+'</b>'+(chosen&&chosen.w?': '+esc(chosen.w)+'.':'.')+' La correcta es <b>'+it.ok+'</b>. ')+esc(it.ex)+'</div>'}
+    if(mode==="practica"&&!locked){var hs=hintsOf(it),sh=hn[i]||0;h+='<div class="hintbox">'+hs.slice(0,sh).map(function(x,k){return'<p><b>Pista '+(k+1)+':</b> '+esc(x)+'</p>'}).join("")+(sh<hs.length?'<button class="linkb" id="hb" type="button" style="margin:0">💡 '+(sh?'Otra pista':'Necesito una pista')+'</button>':'')+'</div>'}
     h+='<div class="qnav">'+(mode==="examen"&&i>0?'<button class="ghost" id="pv" type="button">← Anterior</button>':'<span></span>');
     if(mode==="practica"&&!locked)h+='<button class="cta" id="ck" type="button"'+(ans[i]?'':' disabled')+'>Comprobar</button>';
     else h+='<button class="cta" id="nx" type="button"'+(mode==="examen"&&!ans[i]&&false?' disabled':'')+'>'+(i===N-1?'Ver resultado':'Siguiente')+' '+ARROW+'</button>';
     h+='</div></div>';
     document.getElementById("qw")?document.getElementById("qw").innerHTML=h:shell(h);
     document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){ans[i]=b.dataset.l;ask()}});
+    var hb=document.getElementById("hb");if(hb)hb.onclick=function(){hn[i]=(hn[i]||0)+1;ask()};
     var ck=document.getElementById("ck");if(ck)ck.onclick=function(){checked[i]=1;ask()};
     var nx=document.getElementById("nx");if(nx)nx.onclick=function(){if(i<N-1){i++;ask()}else{var miss=0;for(var k=0;k<N;k++)if(!ans[k])miss++;if(miss&&!confirm("Te faltan "+miss+" preguntas sin responder. ¿Ver el resultado de todas formas?"))return;result()}};
     var pv=document.getElementById("pv");if(pv)pv.onclick=function(){i--;ask()};
@@ -289,7 +299,7 @@ function constructor(){
   draw();
 }
 
-function panel(){
+function docPanel(){
   nav(null);document.title="Panel del docente · Guías y laboratorios";
   main.innerHTML='<div class="wrap"><div class="qwrap" id="pw" style="margin-top:24px"></div></div>';var pw=document.getElementById("pw");
   if(!(window.CFG&&CFG.sb)){pw.innerHTML='<div class="qcard"><h2>Panel del docente</h2><p class="qlead">Aún no está conectada la base de datos.</p></div>';return}
@@ -310,7 +320,7 @@ function panel(){
   if(clave)load();else ask()
 }
 
-function route(){var ex=location.hash.match(/^#\/examen\/(\d+)\/(\w+)\/([\w.\-]+)(?:\/(.+))?/);if(ex){var its=buildFrom(ex[1],ex[2],ex[3]);if(!its.length){location.hash="#/";return}simulacro(ex[1],ex[2],"simulacro",false,{titulo:ex[4]?decodeURIComponent(ex[4]):"Simulacro",items:its});return}if(/^#\/constructor/.test(location.hash)){constructor();return}if(/^#\/panel/.test(location.hash)){panel();return}if(/^#\/logros/.test(location.hash)){logros();return}if(/^#\/reto/.test(location.hash)){reto();return}if(/^#\/repaso/.test(location.hash)){repaso();return}var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
+function route(){var ex=location.hash.match(/^#\/examen\/(\d+)\/(\w+)\/([\w.\-]+)(?:\/(.+))?/);if(ex){var its=buildFrom(ex[1],ex[2],ex[3]);if(!its.length){location.hash="#/";return}simulacro(ex[1],ex[2],"simulacro",false,{titulo:ex[4]?decodeURIComponent(ex[4]):"Simulacro",items:its});return}if(/^#\/constructor/.test(location.hash)){constructor();return}if(/^#\/panel/.test(location.hash)){docPanel();return}if(/^#\/logros/.test(location.hash)){logros();return}if(/^#\/reto/.test(location.hash)){reto();return}if(/^#\/repaso/.test(location.hash)){repaso();return}var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 var th=document.getElementById("theme");
 var cur=ls("mat:theme");if(cur)document.documentElement.setAttribute("data-theme",cur);
