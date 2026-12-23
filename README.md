@@ -82,3 +82,6 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - `gl_panel` exige la clave del docente (guardada como hash) y se bloquea 10 minutos después de 10 intentos fallidos.
 - Si Supabase falla o está pausado, los resultados quedan en cola en el navegador y se envían al reconectar.
 - Recomendado: activar verificación en dos pasos en GitHub y Supabase; no guardar apellidos ni documentos de estudiantes (solo nombre y curso).
+
+## Copia de seguridad
+- En `#/panel` el botón **Descargar copia (CSV)** baja dos archivos (resultados e insignias) separados con `;`, listos para Excel o Google Sheets. Los datos salen por `gl_exportar`, que pide la clave del docente y comparte el bloqueo por intentos fallidos. Las celdas que empiezan con `=`, `+`, `-` o `@` se neutralizan para evitar fórmulas maliciosas.

@@ -320,13 +320,22 @@ function docPanel(){
       ls("mat:clave",clave);show(d)}).catch(function(){pw.innerHTML='<div class="qcard"><p class="qlead">No se pudo conectar. Revisa tu internet.</p></div>'})}
   function tb(h,rows){return'<div class="qtbl"><table><thead><tr>'+h.map(function(c){return'<th>'+c+'</th>'}).join("")+'</tr></thead><tbody>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(String(c))+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+h.length+'">Sin datos todavía</td></tr>')+'</tbody></table></div>'}
   function show(d){var f=function(s){return s?new Date(s).toLocaleDateString("es-CO"):""};
-    pw.innerHTML='<div class="qcard"><h2>Panel del docente</h2><p class="qlead"><b>'+d.total+'</b> intentos · <b>'+d.alumnos+'</b> estudiantes. <a href="#/constructor">Crear simulacro</a> · <button class="linkb" id="pout" type="button" style="margin:0">Salir</button></p></div>'+
+    pw.innerHTML='<div class="qcard"><h2>Panel del docente</h2><p class="qlead"><b>'+d.total+'</b> intentos · <b>'+d.alumnos+'</b> estudiantes. <a href="#/constructor">Crear simulacro</a> · <button class="linkb" id="pbk" type="button" style="margin:0">Descargar copia (CSV)</button> · <button class="linkb" id="pout" type="button" style="margin:0">Salir</button></p><p class="qlead" id="pbm" role="status"></p></div>'+
     '<div class="qcard" style="margin-top:12px"><h3>Preguntas más falladas</h3><p class="qlead">Úsalo para decidir qué reforzar en clase (mínimo 2 respuestas).</p>'+tb(["Pregunta","Respuestas","% de fallo"],d.fallos.map(function(x){return[x.t,x.veces,Math.round(100*x.fallos/x.veces)+" %"]}))+'</div>'+
     '<div class="qcard" style="margin-top:12px"><h3>Por grado y área</h3>'+tb(["Grado","Área","Intentos","% acierto"],d.porGrado.map(function(x){return[x.grado+".°",AN[x.area],x.intentos,x.pct+" %"]}))+'</div>'+
     '<div class="qcard" style="margin-top:12px"><h3>Estudiantes (de menor a mayor %)</h3>'+tb(["Estudiante","Intentos","% acierto","Insignias","Último"],d.porAlumno.map(function(x){return[x.alumno,x.intentos,x.pct+" %",x.insignias,f(x.ultimo)]}))+'</div>'+
     '<div class="qcard" style="margin-top:12px"><h3>Insignias ganadas</h3>'+tb(["Insignia","Estudiantes"],(d.insignias||[]).map(function(x){var b=BADGES.filter(function(y){return y.id===x.insignia})[0];return[b?b.n:x.insignia,x.alumnos]}))+'</div>'+
     '<div class="qcard" style="margin-top:12px"><h3>Últimos intentos</h3>'+tb(["Estudiante","Actividad","Resultado","Fecha"],d.recientes.map(function(x){return[x.alumno,x.actividad,x.aciertos+"/"+x.total,f(x.creado)]}))+'</div>';
-    document.getElementById("pout").onclick=function(){ls("mat:clave",null);clave="";ask()}}
+    document.getElementById("pout").onclick=function(){ls("mat:clave",null);clave="";ask()};
+    document.getElementById("pbk").onclick=backup}
+  function csvCell(v){v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
+  function csvFile(name,cols,rows){var txt="\ufeff"+cols.map(function(c){return csvCell(c[1])}).join(";")+"\r\n"+rows.map(function(r){return cols.map(function(c){return csvCell(c[2]?c[2](r[c[0]]):r[c[0]])}).join(";")}).join("\r\n"),u=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u)},1500)}
+  function backup(){var m=document.getElementById("pbm"),hoy=new Date().toISOString().slice(0,10),fd=function(s){return s?new Date(s).toLocaleString("es-CO"):""};m.textContent="Preparando copia…";
+    fetch(CFG.sb.url+"/rest/v1/rpc/gl_exportar",{method:"POST",headers:{"Content-Type":"application/json",apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key},body:JSON.stringify({p_clave:clave})}).then(function(r){return r.json()}).then(function(d){
+      if(!d||d.message||!d.resultados){m.textContent="No se pudo descargar. Vuelve a entrar con tu clave.";return}
+      csvFile("guias_resultados_"+hoy+".csv",[["alumno","Estudiante"],["grado","Grado"],["area","Área",function(a){return AN[a]||a}],["actividad","Actividad"],["aciertos","Aciertos"],["total","Total"],["creado","Fecha",fd]],d.resultados);
+      setTimeout(function(){csvFile("guias_insignias_"+hoy+".csv",[["alumno","Estudiante"],["insignia","Insignia",function(i){var b=BADGES.filter(function(y){return y.id===i})[0];return b?b.n:i}],["creado","Fecha",fd]],d.insignias||[])},500);
+      m.textContent="Listo: se descargaron "+d.resultados.length+" resultados y "+(d.insignias||[]).length+" insignias (abre los archivos con Excel o Google Sheets)."}).catch(function(){m.textContent="No se pudo conectar. Revisa tu internet."})}
   if(clave)load();else ask()
 }
 
