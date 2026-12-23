@@ -118,9 +118,17 @@ function hintsOf(it){var h=[HINT[it.comp]||"Lee con calma y organiza los datos."
 var AN={mat:"Matemáticas",est:"Estadística",geo:"Geometría"};
 var LV=["","Básico","Medio","Alto","Reto"];
 function tabl(tb){if(!tb)return"";return'<div class="qtbl"><table><thead><tr>'+tb[0].map(function(c){return'<th>'+esc(String(c))+'</th>'}).join("")+'</tr></thead><tbody>'+tb.slice(1).map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(String(c))+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+var OUT={
+  q:function(){try{return JSON.parse(ls("mat:out")||"[]")}catch(e){return[]}},
+  add:function(p){var l=OUT.q();l.push(p);ls("mat:out",JSON.stringify(l.slice(-40)));OUT.flush()},
+  busy:false,
+  flush:function(){if(OUT.busy||!window.CFG||!CFG.sb||!navigator.onLine)return;var l=OUT.q();if(!l.length)return;OUT.busy=true;
+    fetch(CFG.sb.url+"/rest/v1/rpc/gl_enviar",{method:"POST",headers:{"Content-Type":"application/json",apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key},body:JSON.stringify(l[0])}).then(function(r){OUT.busy=false;if(r.ok||r.status===400){var q=OUT.q();q.shift();ls("mat:out",JSON.stringify(q));if(q.length)OUT.flush()}}).catch(function(){OUT.busy=false})}
+};
+window.addEventListener("online",function(){OUT.flush()});
 function sendRes(area,g,titulo,ok,N,byC,items,ans){
   try{if(window.CFG&&CFG.sb&&ls("mat:alumno")){var c={};Object.keys(byC).forEach(function(k){c[k]=[byC[k].a,byC[k].t]});
-    fetch(CFG.sb.url+"/rest/v1/rpc/gl_enviar",{method:"POST",headers:{"Content-Type":"application/json",apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key},keepalive:true,body:JSON.stringify({p_alumno:ls("mat:alumno"),p_grado:+g,p_area:area,p_actividad:titulo,p_aciertos:ok,p_total:N,p_comp:c,p_preguntas:(items||[]).map(function(it,k){return{t:String(it.t||"").slice(0,110),ok:ans[k]===it.ok}})})}).catch(function(){})}}catch(e){}
+    OUT.add({p_alumno:ls("mat:alumno"),p_grado:+g,p_area:area,p_actividad:titulo,p_aciertos:ok,p_total:N,p_comp:c,p_preguntas:(items||[]).map(function(it,k){return{t:String(it.t||"").slice(0,110),ok:ans[k]===it.ok}})})}}catch(e){}
   try{if(!window.CFG||!CFG.endpoint)return;var nm=ls("mat:alumno");if(!nm)return;
     fetch(CFG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({alumno:nm,area:area,grado:g,actividad:titulo,aciertos:ok,total:N,porcentaje:Math.round(100*ok/N),competencias:Object.keys(byC).map(function(k){return k+": "+byC[k].a+"/"+byC[k].t}).join(" | ")})})}catch(e){}
 }
@@ -320,10 +328,22 @@ function docPanel(){
   if(clave)load();else ask()
 }
 
+/* ===== Navegación global, estado de conexión e instalación ===== */
+var toolsEl=document.getElementById("tools"),netEl=document.getElementById("net"),instEv=null;
+function toolsNav(){
+  if(!toolsEl)return;var h=location.hash||"#/",d=SR.due().length;
+  var L=[["#/","Inicio",/^#\/?$|^#\/grado|^#\/simulacro|^#\/practica|^#\/lab/],["#/reto","Reto del día",/^#\/reto/],["#/repaso","Repaso"+(d?" ("+d+")":""),/^#\/repaso/],["#/logros","Logros",/^#\/logros/],["#/constructor","Docentes",/^#\/(constructor|panel|examen)/]];
+  toolsEl.innerHTML=L.map(function(x){return'<a href="'+x[0]+'"'+(x[2].test(h)?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join("")+(instEv?'<button type="button" id="inst" class="instb">Instalar app</button>':'');
+  var b=document.getElementById("inst");if(b)b.onclick=function(){instEv.prompt();instEv=null;toolsNav()}}
+function netState(){if(!netEl)return;var off=!navigator.onLine;netEl.hidden=!off;netEl.textContent=off?"Sin conexión: puedes seguir practicando. Los archivos de Drive necesitan internet y tus resultados se enviarán al volver.":""}
+window.addEventListener("online",netState);window.addEventListener("offline",netState);
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();instEv=e;toolsNav()});
+document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("a[href*='drive.google.com']");if(l&&!navigator.onLine){e.preventDefault();alert("Este archivo está en Google Drive y necesita internet. Ábrelo cuando tengas conexión.")}});
+
 function route(){var ex=location.hash.match(/^#\/examen\/(\d+)\/(\w+)\/([\w.\-]+)(?:\/(.+))?/);if(ex){var its=buildFrom(ex[1],ex[2],ex[3]);if(!its.length){location.hash="#/";return}simulacro(ex[1],ex[2],"simulacro",false,{titulo:ex[4]?decodeURIComponent(ex[4]):"Simulacro",items:its});return}if(/^#\/constructor/.test(location.hash)){constructor();return}if(/^#\/panel/.test(location.hash)){docPanel();return}if(/^#\/logros/.test(location.hash)){logros();return}if(/^#\/reto/.test(location.hash)){reto();return}if(/^#\/repaso/.test(location.hash)){repaso();return}var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
-window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",function(){route();toolsNav();window.scrollTo(0,0);try{main.setAttribute("tabindex","-1");main.focus({preventScroll:true})}catch(e){}});
 var th=document.getElementById("theme");
 var cur=ls("mat:theme");if(cur)document.documentElement.setAttribute("data-theme",cur);
 th.onclick=function(){var d=document.documentElement,dark=d.getAttribute("data-theme")?d.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme:dark)").matches;var n=dark?"light":"dark";d.setAttribute("data-theme",n);ls("mat:theme",n)};
-route();
+route();toolsNav();netState();OUT.flush();
 })();

@@ -46,3 +46,9 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - En el modo Práctica cada pregunta tiene hasta 2 pistas: una general según la competencia y otra con el primer paso de la solución (se omite si revelaría la respuesta). No hay pistas en modo Examen.
 - Ahora hay 72 laboratorios (Geometría 18, Matemáticas 28, Estadística 24 aprox. por grado).
 - Revisión automática usada: `chk.js` (400 simulacros por celda), `chk2.js` (ítems del constructor deterministas) y un recorrido de las 67 rutas del sitio sin errores.
+
+## Navegación, usabilidad y modo sin internet
+- Barra de secciones en todas las páginas (Inicio, Reto del día, Repaso con contador, Logros, Docentes) con la sección actual marcada; botón «Instalar app» cuando el navegador lo permite.
+- Aviso visible sin conexión; al volver, los resultados pendientes se envían solos (cola `mat:out`). Los enlaces a Drive avisan que necesitan internet.
+- Accesibilidad: foco visible, enlace «Saltar al contenido», foco al cambiar de página, botones de al menos 44 px, tema claro/oscuro, respeta «reducir movimiento».
+- Prueba hecha: con la red cortada se abren inicio, grados, laboratorios, prácticas y simulacros (110 archivos en caché). Lo único que no funciona sin internet son los archivos de Drive.
