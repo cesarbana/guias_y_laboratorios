@@ -82,6 +82,7 @@ function grade(g,a){
   main.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){location.hash="#/grado-"+g+"/"+b.dataset.go}});
   panel(g,a);
 }
+function fich(g,a,u){var F=window.FICHAS&&FICHAS[g+"|"+a+"|"+u.title];if(!F)return"";return'<details class="ficha"><summary>Ficha de repaso</summary><p><b>Idea clave.</b> '+esc(F[0])+'</p><p class="fe"><b>Ejemplo.</b> '+esc(F[1])+'</p></details>'}
 function panel(g,a){
   var e=DATA[g][a],el=document.getElementById("panel");
   e.sims.forEach(function(s){s.sim=1});
@@ -89,7 +90,7 @@ function panel(g,a){
   var h='<div class="tool"><span class="info">'+e.units.length+' unidades'+(e.sims.length?' · '+e.sims.length+' simulacro'+(e.sims.length>1?'s':''):'')+'</span><button class="linkb" id="rs" type="button">Reiniciar avance</button></div>';
   if(e.tomos.length)h+=e.tomos.map(function(t){return'<div class="tomo rv" style="--c:'+AREAS[a].c+'">'+BOOK+'<div><h3>'+esc(t.n)+'</h3><small>Todo el grado en un solo documento</small></div><div class="btns">'+btns(t)+'</div></div>'}).join("");
   function ul(list,title){if(!list.length)return"";return'<div class="grp">'+title+'</div><div class="units">'+list.map(function(u){var id=uid(g,a,u),d=ls(id)==="1";
-    return'<article class="unit rv'+(d?" done":"")+'" data-id="'+esc(id)+'"><div class="uh"><span class="sym" aria-hidden="true">'+esc(sym(u))+'</span><div><h3>'+esc(u.title)+'</h3><small>'+(u.sim?"Simulacro":"Unidad "+u.n)+' · '+u.files.length+' archivo'+(u.files.length>1?"s":"")+'</small></div><label class="chk"><input type="checkbox" aria-label="Marcar como terminada: '+esc(u.title)+'"'+(d?" checked":"")+'>Lista</label></div><div class="files">'+u.files.map(function(f){return'<div class="frow"><span>'+esc(f.l)+'</span>'+btns(f)+'</div>'}).join("")+'</div></article>'}).join("")+'</div>'}
+    return'<article class="unit rv'+(d?" done":"")+'" data-id="'+esc(id)+'"><div class="uh"><span class="sym" aria-hidden="true">'+esc(sym(u))+'</span><div><h3>'+esc(u.title)+'</h3><small>'+(u.sim?"Simulacro":"Unidad "+u.n)+' · '+u.files.length+' archivo'+(u.files.length>1?"s":"")+'</small></div><label class="chk"><input type="checkbox" aria-label="Marcar como terminada: '+esc(u.title)+'"'+(d?" checked":"")+'>Lista</label></div>'+fich(g,a,u)+'<div class="files">'+u.files.map(function(f){return'<div class="frow"><span>'+esc(f.l)+'</span>'+btns(f)+'</div>'}).join("")+'</div></article>'}).join("")+'</div>'}
   h+=ul(e.units,a==="geo"?"Guías y banco de ejercicios":"Unidades");
   if(a==="geo"&&window.SIMS&&window.SIMS[g])h+='<a class="simban rv" href="#/simulacro/'+g+'"><span class="sb-i">★</span><div><b>Resuelve el simulacro en pantalla</b><small>20 preguntas con corrección inmediata, explicación de cada error y resultado por competencia.</small></div><span class="cta sm">Empezar</span></a>';
   if(a!=="geo"&&window.PRACT_OK&&PRACT_OK(g,a))h+='<a class="simban rv" data-a="'+a+'" href="#/practica/'+g+'/'+a+'"><span class="sb-i">✎</span><div><b>Práctica rápida en pantalla</b><small>8 ejercicios nuevos cada vez, con corrección inmediata y explicación de cada error.</small></div><span class="cta sm">Practicar</span></a>';
@@ -108,20 +109,25 @@ function panel(g,a){
 /* ===== Simulacro en pantalla ===== */
 var AN={mat:"Matemáticas",est:"Estadística",geo:"Geometría"};
 var LV=["","Básico","Medio","Alto","Reto"];
+function sendRes(area,g,titulo,ok,N,byC){
+  try{if(!window.CFG||!CFG.endpoint)return;var nm=ls("mat:alumno");if(!nm)return;
+    fetch(CFG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({alumno:nm,area:area,grado:g,actividad:titulo,aciertos:ok,total:N,porcentaje:Math.round(100*ok/N),competencias:Object.keys(byC).map(function(k){return k+": "+byC[k].a+"/"+byC[k].t}).join(" | ")})})}catch(e){}
+}
 function simulacro(g,area){
-  area=area||"geo";var S=area==="geo"?(window.SIMS&&window.SIMS[g]):{titulo:"Práctica · "+(area==="mat"?"Matemáticas":"Estadística")+" "+g+".°",gen:function(){return window.PRACT(g,area,8)}};if(!S||(area!=="geo"&&!(window.PRACT_OK&&PRACT_OK(g,area)))){location.hash="#/";return}
+  area=area||"geo";var S=area==="geo"?(window.SIMS&&window.SIMS[g]):{titulo:"Práctica · "+(area==="mat"?"Matemáticas":"Estadística")+" "+g+".°",gen:function(n){return window.PRACT(g,area,n||8)}};if(!S||(area!=="geo"&&!(window.PRACT_OK&&PRACT_OK(g,area)))){location.hash="#/";return}
   nav(g);document.title="Simulacro "+g+".° · Guías y laboratorios";
-  var items=S.items||S.gen(),N=items.length,ans=[],mode="practica",i=0,checked=[],bk="mat:sim:"+area+g+":best";
+  var cnt=8,items=S.items||S.gen(cnt),N=items.length,ans=[],mode="practica",i=0,checked=[],bk="mat:sim:"+area+g+":best";
   var back="#/grado-"+g+"/"+area;
   function shell(inner){main.innerHTML='<section class="gb" data-a="'+area+'"><div class="wrap gb-in"><div><div class="crumb"><a href="#/">Inicio</a> / <a href="'+back+'">Grado '+g+'.°</a> / '+(area==="geo"?"Simulacro":"Práctica")+'</div><h1><small>'+AN[area]+'</small>'+(area==="geo"?"Simulacro ":"Práctica ")+g+'.°</h1></div></div><div class="bignum" aria-hidden="true">?</div></section><div class="wrap"><div class="qwrap" id="qw" data-ar="'+area+'">'+inner+'</div></div>';window.scrollTo(0,0)}
   function intro(){
-    if(S.gen){items=S.gen();N=items.length}
+    if(S.gen){items=S.gen(cnt);N=items.length}
     var best=ls(bk);
     shell('<div class="qcard"><h2>'+esc(S.titulo)+'</h2><p class="qlead">'+N+(S.gen?' ejercicios nuevos cada vez, con números al azar. Usa lápiz y papel.':' preguntas tipo Saber, con una sola respuesta correcta. Puedes usar lápiz y papel.')+(best?' <b>Tu mejor resultado: '+best+' de '+N+'.</b>':'')+'</p>'+
     '<div class="modes"><label class="mode"><input type="radio" name="m" value="practica" checked><span><b>Práctica</b>Te digo si acertaste y por qué, pregunta por pregunta.</span></label>'+
     '<label class="mode"><input type="radio" name="m" value="examen"><span><b>Examen</b>Ves el resultado completo al final, como en la prueba real.</span></label></div>'+
-    '<button class="cta" id="go" type="button">Empezar '+ARROW+'</button></div>');
-    document.getElementById("go").onclick=function(){mode=document.querySelector('input[name=m]:checked').value;ans=[];checked=[];i=0;ask()};
+    (S.gen?'<label class="fld">Cantidad de ejercicios <select id="cnt"><option>8</option><option>15</option><option>20</option></select></label>':'')+(window.CFG&&CFG.endpoint?'<label class="fld">Tu nombre y curso (para que tu profesor vea tu resultado) <input id="nm" type="text" maxlength="60" placeholder="Ej.: Ana P. · 9A" value="'+esc(ls("mat:alumno")||"")+'"></label>':'')+'<button class="cta" id="go" type="button">Empezar '+ARROW+'</button></div>');
+    var sc=document.getElementById("cnt");if(sc){sc.value=String(cnt);sc.onchange=function(){cnt=+sc.value;items=S.gen(cnt);N=items.length}}
+    document.getElementById("go").onclick=function(){var nm=document.getElementById("nm");if(nm){ls("mat:alumno",nm.value.trim())}mode=document.querySelector('input[name=m]:checked').value;ans=[];checked=[];i=0;ask()};
   }
   function ask(){
     var it=items[i],locked=mode==="practica"&&checked[i];
@@ -143,7 +149,7 @@ function simulacro(g,area){
   }
   function result(){
     var ok=0,byC={},byL={};items.forEach(function(it,k){var r=ans[k]===it.ok;if(r)ok++;[[byC,it.comp],[byL,LV[it.lv]]].forEach(function(p){var o=p[0][p[1]]=p[0][p[1]]||{a:0,t:0};o.t++;if(r)o.a++})});
-    var pct=Math.round(100*ok/N),C=2*Math.PI*52,best=+(ls(bk)||0);if(ok>best)ls(bk,String(ok));
+    var pct=Math.round(100*ok/N),C=2*Math.PI*52,best=+(ls(bk)||0);sendRes(area,g,S.titulo,ok,N,byC);if(ok>best)ls(bk,String(ok));
     var msg=pct>=80?"¡Excelente! Dominas muy bien estos temas.":pct>=60?"Vas bien. Repasa las preguntas que fallaste.":pct>=40?"Hay temas por reforzar. Vuelve a las guías y practica.":"Necesitas repasar. Empieza por las guías y vuelve a intentarlo.";
     function bars(o){return Object.keys(o).map(function(k){var v=o[k],p=Math.round(100*v.a/v.t);return'<div class="brow"><span>'+esc(k)+'</span><div class="bt"><i style="width:'+p+'%"></i></div><b>'+v.a+'/'+v.t+'</b></div>'}).join("")}
     var rev=items.map(function(it,k){var r=ans[k]===it.ok,ch=it.o.filter(function(o){return o.l===ans[k]})[0];

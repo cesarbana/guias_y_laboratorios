@@ -18,3 +18,6 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - **Laboratorios con deslizadores** (2 por grado, Geometría): definidos en `assets/labs.js`. Ruta `#/lab/N/id`. Para agregar uno, copia un objeto de `LABS` (parámetros `P`, dibujo `draw`, lecturas `out`, pregunta `q`).
 - **Práctica rápida** (Matemáticas y Estadística 6.°–11.°): `assets/practica.js` genera ejercicios con números al azar (la respuesta se calcula en el código). Ruta `#/practica/N/area`.
 - Laboratorios de Matemáticas y Estadística: un laboratorio por grado y área (campo `a` en `LABS`).
+- **Fichas de repaso** (`assets/fichas.js`): idea clave y ejemplo para cada unidad de las tres áreas; se despliegan en la tarjeta de la unidad.
+- **Resultados en Google Sheets** (opcional): ver `docs/resultados.md` y `assets/config.js`.
+- Ahora hay 42 laboratorios en total (7 por grado).
