@@ -275,3 +275,6 @@ button,.cta,.opt,.tools a{min-height:44px}
 .ficha .ps{margin:10px 0 0;border:1px dashed #9db4d6;border-radius:10px;padding:6px 12px;background:rgba(255,255,255,.6)}
 .ficha .ps summary{cursor:pointer;font-weight:700;color:#2f4b7c;padding:6px 0}.ficha .ps ol{margin:6px 0 6px 20px;padding:0}.ficha .ps li{margin:4px 0}
 .ficha .ps .pr{background:#e7efe3;border-radius:8px;padding:6px 10px;font-weight:600}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.gchip{border:1px solid #d6dbe6;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.gchip.on{background:#12203B;color:#fff;border-color:#12203B}
+.gdl{margin:8px 0 0}.gdl dt{font-weight:800;margin-top:10px;color:#12203B}.gdl dd{margin:2px 0 0;color:#46506a}
+:root[data-theme=dark] .gdl dt{color:#e8eefc}:root[data-theme=dark] .gdl dd{color:#b9c5de}:root[data-theme=dark] .gchip{background:#1b2a47;color:#c9d3e6;border-color:#25324d}:root[data-theme=dark] .gchip.on{background:#F2B134;color:#12203B}

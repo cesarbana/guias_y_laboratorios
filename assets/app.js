@@ -334,7 +334,7 @@ function docPanel(){
 var toolsEl=document.getElementById("tools"),netEl=document.getElementById("net"),instEv=null;
 function toolsNav(){
   if(!toolsEl)return;var h=location.hash||"#/",d=SR.due().length;
-  var L=[["#/","Inicio",/^#\/?$|^#\/grado|^#\/simulacro|^#\/practica|^#\/lab/],["#/reto","Reto del día",/^#\/reto/],["#/repaso","Repaso"+(d?" ("+d+")":""),/^#\/repaso/],["#/logros","Logros",/^#\/logros/],["#/constructor","Docentes",/^#\/(constructor|panel|examen)/]];
+  var L=[["#/","Inicio",/^#\/?$|^#\/grado|^#\/simulacro|^#\/practica|^#\/lab/],["#/reto","Reto del día",/^#\/reto/],["#/repaso","Repaso"+(d?" ("+d+")":""),/^#\/repaso/],["#/logros","Logros",/^#\/logros/],["#/glosario","Glosario",/^#\/glosario/],["#/constructor","Docentes",/^#\/(constructor|panel|examen)/]];
   toolsEl.innerHTML=L.map(function(x){return'<a href="'+x[0]+'"'+(x[2].test(h)?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join("")+(instEv?'<button type="button" id="inst" class="instb">Instalar app</button>':'');
   var b=document.getElementById("inst");if(b)b.onclick=function(){instEv.prompt();instEv=null;toolsNav()}}
 function netState(){if(!netEl)return;var off=!navigator.onLine;netEl.hidden=!off;netEl.textContent=off?"Sin conexión: puedes seguir practicando. Los archivos de Drive necesitan internet y tus resultados se enviarán al volver.":""}
@@ -342,7 +342,19 @@ window.addEventListener("online",netState);window.addEventListener("offline",net
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();instEv=e;toolsNav()});
 document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("a[href*='drive.google.com']");if(l&&!navigator.onLine){e.preventDefault();alert("Este archivo está en Google Drive y necesita internet. Ábrelo cuando tengas conexión.")}});
 
-function route(){var ex=location.hash.match(/^#\/examen\/(\d+)\/(\w+)\/([\w.\-]+)(?:\/(.+))?/);if(ex){var its=buildFrom(ex[1],ex[2],ex[3]);if(!its.length){location.hash="#/";return}simulacro(ex[1],ex[2],"simulacro",false,{titulo:ex[4]?decodeURIComponent(ex[4]):"Simulacro",items:its});return}if(/^#\/constructor/.test(location.hash)){constructor();return}if(/^#\/panel/.test(location.hash)){docPanel();return}if(/^#\/logros/.test(location.hash)){logros();return}if(/^#\/reto/.test(location.hash)){reto();return}if(/^#\/repaso/.test(location.hash)){repaso();return}var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
+function glosario(){
+  nav(null);document.title="Glosario · Guías y laboratorios";var gsel=+(ls("mat:glg")||0),G=window.GLOSARIO||{};
+  main.innerHTML='<div class="wrap"><div class="qwrap" style="margin-top:24px"><div class="qcard"><h2>Glosario</h2><p class="qlead">Palabras clave de cada grado. Escribe para buscar o filtra por grado.</p><label class="fld">Buscar <input id="gq" type="search" placeholder="Ej.: pendiente, razón, derivada" autocomplete="off"></label><div class="gchips" role="group" aria-label="Filtrar por grado"></div></div><div id="gl"></div></div></div>';
+  var chips=main.querySelector(".gchips"),gq=document.getElementById("gq"),gl=document.getElementById("gl");
+  function draw(){var t=norm(gq.value.trim());chips.innerHTML=[0,6,7,8,9,10,11].map(function(g){return'<button type="button" class="gchip'+(g===gsel?" on":"")+'" data-g="'+g+'" aria-pressed="'+(g===gsel)+'">'+(g?g+".°":"Todos")+'</button>'}).join("");
+    var out="",n=0;Object.keys(G).sort(function(a,b){return a-b}).forEach(function(g){if(gsel&&+g!==gsel)return;var it=G[g].filter(function(x){return!t||norm(x[0]).indexOf(t)>-1||norm(x[1]).indexOf(t)>-1}).sort(function(a,b){return a[0].localeCompare(b[0],"es")});if(!it.length)return;n+=it.length;
+      out+='<div class="qcard" style="margin-top:12px"><h3>Grado '+g+'.°</h3><dl class="gdl">'+it.map(function(x){return'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join("")+'</dl></div>'});
+    gl.innerHTML=n?out:'<div class="qcard" style="margin-top:12px"><p class="qlead">No encontré términos con esa búsqueda.</p></div>';
+    chips.querySelectorAll("button").forEach(function(b){b.onclick=function(){gsel=+b.dataset.g;ls("mat:glg",String(gsel));draw()}})}
+  gq.oninput=draw;draw()
+}
+
+function route(){var ex=location.hash.match(/^#\/examen\/(\d+)\/(\w+)\/([\w.\-]+)(?:\/(.+))?/);if(ex){var its=buildFrom(ex[1],ex[2],ex[3]);if(!its.length){location.hash="#/";return}simulacro(ex[1],ex[2],"simulacro",false,{titulo:ex[4]?decodeURIComponent(ex[4]):"Simulacro",items:its});return}if(/^#\/constructor/.test(location.hash)){constructor();return}if(/^#\/panel/.test(location.hash)){docPanel();return}if(/^#\/logros/.test(location.hash)){logros();return}if(/^#\/glosario/.test(location.hash)){glosario();return}if(/^#\/reto/.test(location.hash)){reto();return}if(/^#\/repaso/.test(location.hash)){repaso();return}var lm=location.hash.match(/^#\/lab\/(\d+)\/(\w+)/);if(lm){labPage(lm[1],lm[2]);return}var s=location.hash.match(/^#\/(simulacro|practica)\/(\d+)(?:\/(\w+))?(?:\/(fijo))?/);if(s){simulacro(s[2],s[3],s[1],s[4]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
 window.addEventListener("hashchange",function(){route();toolsNav();window.scrollTo(0,0);try{main.setAttribute("tabindex","-1");main.focus({preventScroll:true})}catch(e){}});
 var th=document.getElementById("theme");
 var cur=ls("mat:theme");if(cur)document.documentElement.setAttribute("data-theme",cur);

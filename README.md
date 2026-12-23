@@ -61,3 +61,7 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - `assets/errores.js`: un «error común» con su corrección en cada una de las 129 fichas de unidad.
 - Las insignias ganadas se envían a Supabase (`gl_insignias`, función `gl_logro`) y se ven en `#/panel`, junto con el conteo por estudiante.
 - `assets/pasos.js`: ejemplo resuelto paso a paso (problema, 3 pasos y respuesta) en cada una de las 129 fichas.
+
+## Glosario y laboratorios (quinta tanda)
+- `#/glosario`: 96 términos (16 por grado) con buscador y filtro por grado (`assets/glosario.js`).
+- 11 laboratorios nuevos (ahora 83): ángulos complementarios, polígonos regulares, Pitágoras con áreas, semejanza (k, k², k³), arco y sector, elipse, fracciones en la recta, desfase del seno, suma de Riemann, suma de dos dados y simulación de urna.
