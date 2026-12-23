@@ -250,3 +250,10 @@ a{color:inherit}h1,h2,h3{font-family:var(--hd);line-height:1.08;margin:0;letter-
 .ruta{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .rcard{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid #e1e5ee;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(20,30,60,.06)}
 a.rcard{border-left:5px solid #0C8C8C}a.rcard:hover{transform:translateY(-2px)}.rcard.off{opacity:.75}.rcard span{font-size:.9rem;color:#5a6275}
+.bgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px}
+.badge{background:#fff;border:1px solid #e1e5ee;border-radius:16px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;filter:grayscale(1);opacity:.55}
+.badge.on{filter:none;opacity:1;border-color:#F2B134;box-shadow:0 6px 18px rgba(242,177,52,.25)}
+.badge .bi{font-size:2rem;line-height:1}.badge small{font-size:.78rem;color:#5a6275}.badge em{font-style:normal;font-size:.75rem;font-weight:700;color:#1f9d55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#12203B;color:#fff;border-radius:14px;padding:12px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:tin .35s ease;transition:opacity .5s}
+.toast span{font-size:1.8rem}.toast.out{opacity:0}@keyframes tin{from{transform:translate(-50%,20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}}

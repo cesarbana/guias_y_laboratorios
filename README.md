@@ -36,3 +36,8 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - **Tu ruta de hoy** (inicio): sugiere el repaso pendiente y la competencia más débil.
 - **Panel del docente** (`#/panel`): preguntas más falladas, promedio por grado/área, estudiantes y últimos intentos. Datos en Supabase (tablas `gl_resultados`, `gl_claves`; funciones `gl_enviar` y `gl_panel`; RLS activado sin políticas, solo se accede por esas funciones). La clave del docente se guarda como hash SHA-256 en `gl_claves`. Los estudiantes se identifican por el nombre/curso que escriben.
 - **Sin internet** (PWA): `manifest.webmanifest` + `sw.js` guardan el sitio la primera vez. Si se agregan archivos nuevos, regenerar la lista en `sw.js` y subir la versión `V`.
+
+## Insignias, rachas y reto del día
+- `#/logros`: 13 insignias (primer paso, rachas de 3 y 7 días, 100/500 preguntas, laboratorios explorados, retos, repaso, remontada…) y racha de estudio. Aviso emergente al ganar una.
+- `#/reto`: 3 preguntas nuevas cada día, iguales para todo el grado; cuenta para la insignia «Reto del día ×3».
+- Todo se guarda en el navegador (`mat:bg`); no se envía a ningún servidor.
