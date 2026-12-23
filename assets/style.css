@@ -271,3 +271,4 @@ main:focus{outline:none}
 :root[data-theme=dark] .tools{background:#101a2e;border-color:#25324d}:root[data-theme=dark] .tools a{background:#1b2a47;color:#c9d3e6}:root[data-theme=dark] .tools a[aria-current=page]{background:#F2B134;color:#12203B}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tools{background:#101a2e;border-color:#25324d}:root:not([data-theme=light]) .tools a{background:#1b2a47;color:#c9d3e6}:root:not([data-theme=light]) .tools a[aria-current=page]{background:#F2B134;color:#12203B}}
 button,.cta,.opt,.tools a{min-height:44px}
+.ficha .fx{background:#fdecea;border-left:4px solid #c0392b;border-radius:8px;padding:8px 12px;margin:8px 0 0;font-size:.92rem}

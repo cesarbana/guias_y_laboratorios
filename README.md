@@ -56,3 +56,7 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 ## Cuarta tanda de plantillas de práctica
 - `assets/practica6.js`: 4 plantillas nuevas por grado y área (6.°–11.°), 48 en total. Quinta tanda: `assets/practica7.js` (otras 48, con temas nuevos como pictogramas, volumen, semejanza, integrales y distribución normal).
 - `Q()` ahora genera distractores alternativos con el mismo formato (fracciones, %, $, °), lo que eliminó casi todas las preguntas descartadas del generador.
+
+## Errores comunes y insignias en el panel
+- `assets/errores.js`: un «error común» con su corrección en cada una de las 129 fichas de unidad.
+- Las insignias ganadas se envían a Supabase (`gl_insignias`, función `gl_logro`) y se ven en `#/panel`, junto con el conteo por estudiante.

@@ -82,7 +82,7 @@ function grade(g,a){
   main.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){location.hash="#/grado-"+g+"/"+b.dataset.go}});
   panel(g,a);
 }
-function fich(g,a,u){var F=window.FICHAS&&FICHAS[g+"|"+a+"|"+u.title];if(!F)return"";return'<details class="ficha"><summary>Ficha de repaso</summary><p><b>Idea clave.</b> '+esc(F[0])+'</p><p class="fe"><b>Ejemplo.</b> '+esc(F[1])+'</p></details>'}
+function fich(g,a,u){var F=window.FICHAS&&FICHAS[g+"|"+a+"|"+u.title],E=window.ERRORES&&ERRORES[g+"|"+a+"|"+u.title];if(!F)return"";return'<details class="ficha"><summary>Ficha de repaso</summary><p><b>Idea clave.</b> '+esc(F[0])+'</p><p class="fe"><b>Ejemplo.</b> '+esc(F[1])+'</p>'+(E?'<p class="fx"><b>Error común.</b> '+esc(E[0])+'<br><b>Cómo evitarlo:</b> '+esc(E[1])+'</p>':'')+'</details>'}
 function panel(g,a){
   var e=DATA[g][a],el=document.getElementById("panel");
   e.sims.forEach(function(s){s.sim=1});
@@ -254,13 +254,14 @@ var BG={
     s.quiz=s.quiz||0;s.perf=s.perf||0;s.q=s.q||0;s.areas=s.areas||[];s.labs=s.labs||[];s.retos=s.retos||0;s.rep=s.rep||0;s.dias=s.dias||0;s.rem=s.rem||0;s.days=s.days||[];s.best=s.best||0;s.got=s.got||{};s.retoDia=s.retoDia||"";return s},
   racha:function(days){var n=0,d=new Date();for(;;){var k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(days.indexOf(k)<0){if(n===0){d.setDate(d.getDate()-1);k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(days.indexOf(k)<0)break}else break}n++;d.setDate(d.getDate()-1)}return n},
   save:function(s){var h=BG.hoy();if(s.days.indexOf(h)<0)s.days.push(h);s.days=s.days.slice(-120);var r=BG.racha(s.days);s.cur=r;if(r>s.best)s.best=r;
-    var nw=[];BADGES.forEach(function(b){if(!s.got[b.id]&&b.f(s)){s.got[b.id]=h;nw.push(b)}});ls("mat:bg",JSON.stringify(s));nw.forEach(BG.toast)},
+    var nw=[];BADGES.forEach(function(b){if(!s.got[b.id]&&b.f(s)){s.got[b.id]=h;nw.push(b)}});ls("mat:bg",JSON.stringify(s));nw.forEach(function(b){BG.toast(b);BG.send(b.id)})},
   quiz:function(items,ans,ok,N,area,custom,prevBest){var s=BG.st();s.quiz++;s.q+=N;if(N>=5&&ok===N)s.perf++;if(s.areas.indexOf(area)<0)s.areas.push(area);
     items.forEach(function(it,k){if(ans[k]===it.ok){if(it.lv===4)s.retos++;if(custom&&custom.rep)s.rep++}});
     if(prevBest>0&&ok-prevBest>=3)s.rem++;
     if(custom&&custom.reto&&s.retoDia!==BG.hoy()&&ok>=Math.ceil(N/2)){s.retoDia=BG.hoy();s.dias++}
     BG.save(s)},
   lab:function(g,id){var s=BG.st(),k=g+id;if(s.labs.indexOf(k)<0){s.labs.push(k);BG.save(s)}},
+  send:function(id){try{var nm=ls("mat:alumno");if(!nm||!window.CFG||!CFG.sb||!navigator.onLine)return;fetch(CFG.sb.url+"/rest/v1/rpc/gl_logro",{method:"POST",headers:{"Content-Type":"application/json",apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key},body:JSON.stringify({p_alumno:nm,p_insignia:id})}).catch(function(){})}catch(e){}},
   toast:function(b){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.innerHTML='<span>'+b.i+'</span><div><b>¡Nueva insignia!</b><br>'+esc(b.n)+'</div>';document.body.appendChild(t);setTimeout(function(){t.classList.add("out")},3800);setTimeout(function(){t.remove()},4400)}
 };
 function logros(){
@@ -322,7 +323,8 @@ function docPanel(){
     pw.innerHTML='<div class="qcard"><h2>Panel del docente</h2><p class="qlead"><b>'+d.total+'</b> intentos · <b>'+d.alumnos+'</b> estudiantes. <a href="#/constructor">Crear simulacro</a> · <button class="linkb" id="pout" type="button" style="margin:0">Salir</button></p></div>'+
     '<div class="qcard" style="margin-top:12px"><h3>Preguntas más falladas</h3><p class="qlead">Úsalo para decidir qué reforzar en clase (mínimo 2 respuestas).</p>'+tb(["Pregunta","Respuestas","% de fallo"],d.fallos.map(function(x){return[x.t,x.veces,Math.round(100*x.fallos/x.veces)+" %"]}))+'</div>'+
     '<div class="qcard" style="margin-top:12px"><h3>Por grado y área</h3>'+tb(["Grado","Área","Intentos","% acierto"],d.porGrado.map(function(x){return[x.grado+".°",AN[x.area],x.intentos,x.pct+" %"]}))+'</div>'+
-    '<div class="qcard" style="margin-top:12px"><h3>Estudiantes (de menor a mayor %)</h3>'+tb(["Estudiante","Intentos","% acierto","Último"],d.porAlumno.map(function(x){return[x.alumno,x.intentos,x.pct+" %",f(x.ultimo)]}))+'</div>'+
+    '<div class="qcard" style="margin-top:12px"><h3>Estudiantes (de menor a mayor %)</h3>'+tb(["Estudiante","Intentos","% acierto","Insignias","Último"],d.porAlumno.map(function(x){return[x.alumno,x.intentos,x.pct+" %",x.insignias,f(x.ultimo)]}))+'</div>'+
+    '<div class="qcard" style="margin-top:12px"><h3>Insignias ganadas</h3>'+tb(["Insignia","Estudiantes"],(d.insignias||[]).map(function(x){var b=BADGES.filter(function(y){return y.id===x.insignia})[0];return[b?b.n:x.insignia,x.alumnos]}))+'</div>'+
     '<div class="qcard" style="margin-top:12px"><h3>Últimos intentos</h3>'+tb(["Estudiante","Actividad","Resultado","Fecha"],d.recientes.map(function(x){return[x.alumno,x.actividad,x.aciertos+"/"+x.total,f(x.creado)]}))+'</div>';
     document.getElementById("pout").onclick=function(){ls("mat:clave",null);clave="";ask()}}
   if(clave)load();else ask()
