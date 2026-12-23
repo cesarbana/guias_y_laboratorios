@@ -85,3 +85,8 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 
 ## Copia de seguridad
 - En `#/panel` el botón **Descargar copia (CSV)** baja dos archivos (resultados e insignias) separados con `;`, listos para Excel o Google Sheets. Los datos salen por `gl_exportar`, que pide la clave del docente y comparte el bloqueo por intentos fallidos. Las celdas que empiezan con `=`, `+`, `-` o `@` se neutralizan para evitar fórmulas maliciosas.
+
+## Octava tanda
+- `assets/pasos2.js`: segundo ejemplo resuelto («Otro ejemplo resuelto») en las 69 unidades de Geometría y Estadística.
+- Panel docente: botón para **borrar los datos de un estudiante** (doble confirmación; función `gl_borrar`, protegida con la clave y el bloqueo por intentos).
+- Página `#/ayuda`: guía corta de uso para estudiantes y docentes, enlazada en la barra de navegación.
