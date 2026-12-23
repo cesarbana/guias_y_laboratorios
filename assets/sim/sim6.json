@@ -1,0 +1,626 @@
+{
+ "titulo": "Simulacro tipo Saber · Geometría 6.°",
+ "grado": 6,
+ "items": [
+  {
+   "n": 1,
+   "t": "Un huerto escolar rectangular mide 8 m de largo y 5 m de ancho. Se quiere cercar todo su borde. ¿Cuántos metros de cerca se necesitan?",
+   "fig": "assets/sim/6/6_1.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "13 m",
+     "w": "sumó solo un largo y un ancho"
+    },
+    {
+     "l": "B",
+     "t": "26 m",
+     "w": null
+    },
+    {
+     "l": "C",
+     "t": "40 m",
+     "w": "calculó el área 8 × 5"
+    },
+    {
+     "l": "D",
+     "t": "80 m",
+     "w": "multiplicó el área por 2"
+    }
+   ],
+   "ok": "B",
+   "lv": 1,
+   "comp": "Planteamiento y resolución de problemas",
+   "ex": "P = 2(8 + 5) = 26 m."
+  },
+  {
+   "n": 2,
+   "t": "Observa el triángulo ABC. ¿Cuánto mide el ángulo x?",
+   "fig": "assets/sim/6/6_2.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "120°",
+     "w": "sumó 50° + 70° sin restar de 180°"
+    },
+    {
+     "l": "B",
+     "t": "130°",
+     "w": "restó de 180° solo el ángulo de 50°"
+    },
+    {
+     "l": "C",
+     "t": "110°",
+     "w": "restó de 180° solo el ángulo de 70°"
+    },
+    {
+     "l": "D",
+     "t": "60°",
+     "w": null
+    }
+   ],
+   "ok": "D",
+   "lv": 1,
+   "comp": "Comunicación, representación y modelación",
+   "ex": "x = 180° − 50° − 70° = 60°."
+  },
+  {
+   "n": 3,
+   "t": "El triángulo isósceles de la figura tiene un ángulo de 40° en el vértice superior. ¿Cuánto mide cada ángulo de la base?",
+   "fig": "assets/sim/6/6_3.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "70°",
+     "w": null
+    },
+    {
+     "l": "B",
+     "t": "140°",
+     "w": "restó 180° − 40° y no repartió entre dos"
+    },
+    {
+     "l": "C",
+     "t": "20°",
+     "w": "dividió 40° entre 2"
+    },
+    {
+     "l": "D",
+     "t": "40°",
+     "w": "supuso que todos los ángulos son iguales"
+    }
+   ],
+   "ok": "A",
+   "lv": 2,
+   "comp": "Planteamiento y resolución de problemas",
+   "ex": "(180° − 40°) ÷ 2 = 70°."
+  },
+  {
+   "n": 4,
+   "t": "Un pedazo de tela triangular tiene base 10 cm y altura 6 cm. ¿Cuál es su área?",
+   "fig": "assets/sim/6/6_4.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "60 cm²",
+     "w": "olvidó dividir entre 2"
+    },
+    {
+     "l": "B",
+     "t": "16 cm²",
+     "w": "sumó base y altura"
+    },
+    {
+     "l": "C",
+     "t": "30 cm²",
+     "w": null
+    },
+    {
+     "l": "D",
+     "t": "4 cm²",
+     "w": "restó base y altura"
+    }
+   ],
+   "ok": "C",
+   "lv": 2,
+   "comp": "Planteamiento y resolución de problemas",
+   "ex": "A = 10 × 6 ÷ 2 = 30 cm²."
+  },
+  {
+   "n": 5,
+   "t": "Un terreno con forma de paralelogramo tiene base de 9 m, lado inclinado de 5 m y altura de 4 m. ¿Cuál es su área?",
+   "fig": "assets/sim/6/6_5.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "36 m²",
+     "w": null
+    },
+    {
+     "l": "B",
+     "t": "45 m²",
+     "w": "usó el lado inclinado como altura"
+    },
+    {
+     "l": "C",
+     "t": "28 m",
+     "w": "calculó el perímetro"
+    },
+    {
+     "l": "D",
+     "t": "18 m²",
+     "w": "dividió entre 2 como si fuera triángulo"
+    }
+   ],
+   "ok": "A",
+   "lv": 2,
+   "comp": "Planteamiento y resolución de problemas",
+   "ex": "A = base × altura = 9 × 4 = 36 m²; el lado inclinado no se usa."
+  },
+  {
+   "n": 6,
+   "t": "Dos ángulos son complementarios. Uno de ellos mide 35°, como muestra la figura. ¿Cuánto mide el otro?",
+   "fig": "assets/sim/6/6_6.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "145°",
+     "w": "calculó el suplementario"
+    },
+    {
+     "l": "B",
+     "t": "35°",
+     "w": "supuso que son iguales"
+    },
+    {
+     "l": "C",
+     "t": "65°",
+     "w": "restó mal de 90°"
+    },
+    {
+     "l": "D",
+     "t": "55°",
+     "w": null
+    }
+   ],
+   "ok": "D",
+   "lv": 1,
+   "comp": "Comunicación, representación y modelación",
+   "ex": "90° − 35° = 55°."
+  },
+  {
+   "n": 7,
+   "t": "El reloj marca las 4:00 en punto. ¿Qué ángulo forman las manecillas?",
+   "fig": "assets/sim/6/6_7.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "90°",
+     "w": "confundió con las 3:00"
+    },
+    {
+     "l": "B",
+     "t": "120°",
+     "w": null
+    },
+    {
+     "l": "C",
+     "t": "60°",
+     "w": "contó 2 horas en vez de 4"
+    },
+    {
+     "l": "D",
+     "t": "150°",
+     "w": "contó 5 horas"
+    }
+   ],
+   "ok": "B",
+   "lv": 2,
+   "comp": "Comunicación, representación y modelación",
+   "ex": "Cada hora son 30°; 4 × 30° = 120°."
+  },
+  {
+   "n": 8,
+   "t": "La figura en L se formó de un rectángulo de 6 × 4 al que se le quitó un cuadrado de 2 × 2 en una esquina. ¿Cuál es su área?",
+   "fig": "assets/sim/6/6_8.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "24 u²",
+     "w": "no restó el cuadrado quitado"
+    },
+    {
+     "l": "B",
+     "t": "16 u²",
+     "w": "restó 2 × 4 en vez de 2 × 2"
+    },
+    {
+     "l": "C",
+     "t": "20 u²",
+     "w": null
+    },
+    {
+     "l": "D",
+     "t": "28 u²",
+     "w": "sumó el cuadrado en vez de restarlo"
+    }
+   ],
+   "ok": "C",
+   "lv": 3,
+   "comp": "Comunicación, representación y modelación",
+   "ex": "24 − 4 = 20 u²."
+  },
+  {
+   "n": 9,
+   "t": "En un mapa, 1 cm representa 5 km. Las ciudades A y B están a 6 cm en el mapa. ¿Qué distancia real las separa?",
+   "fig": "assets/sim/6/6_9.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "30 km",
+     "w": null
+    },
+    {
+     "l": "B",
+     "t": "11 km",
+     "w": "sumó 6 + 5"
+    },
+    {
+     "l": "C",
+     "t": "1,2 km",
+     "w": "dividió 6 ÷ 5"
+    },
+    {
+     "l": "D",
+     "t": "300 km",
+     "w": "se equivocó con las unidades"
+    }
+   ],
+   "ok": "A",
+   "lv": 2,
+   "comp": "Planteamiento y resolución de problemas",
+   "ex": "6 × 5 = 30 km."
+  },
+  {
+   "n": 10,
+   "t": "Un cuadrilátero tiene cuatro ángulos rectos y lados opuestos iguales, de 5 cm y 3 cm. ¿Cuál afirmación es verdadera?",
+   "fig": "assets/sim/6/6_10.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "Es un cuadrado porque tiene 4 ángulos rectos",
+     "w": "un cuadrado exige también 4 lados iguales"
+    },
+    {
+     "l": "B",
+     "t": "Es un rectángulo, pero no un cuadrado",
+     "w": null
+    },
+    {
+     "l": "C",
+     "t": "Es un rombo porque tiene lados opuestos iguales",
+     "w": "el rombo exige 4 lados iguales"
+    },
+    {
+     "l": "D",
+     "t": "Es un trapecio porque tiene lados paralelos",
+     "w": "el trapecio tiene un solo par de lados paralelos"
+    }
+   ],
+   "ok": "B",
+   "lv": 3,
+   "comp": "Razonamiento y argumentación",
+   "ex": "Cuatro ángulos rectos y lados opuestos iguales (no todos) definen un rectángulo."
+  },
+  {
+   "n": 11,
+   "t": "Un lote rectangular de 20 m × 15 m se cercará por todo su borde, menos una entrada de 3 m. ¿Cuántos metros de cerca se necesitan?",
+   "fig": "assets/sim/6/6_11.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "70 m",
+     "w": "no descontó la entrada"
+    },
+    {
+     "l": "B",
+     "t": "73 m",
+     "w": "sumó la entrada en vez de restarla"
+    },
+    {
+     "l": "C",
+     "t": "297 m",
+     "w": "restó 3 al área 20 × 15"
+    },
+    {
+     "l": "D",
+     "t": "67 m",
+     "w": null
+    }
+   ],
+   "ok": "D",
+   "lv": 3,
+   "comp": "Planteamiento y resolución de problemas",
+   "ex": "2(20 + 15) − 3 = 67 m."
+  },
+  {
+   "n": 12,
+   "t": "Ana tiene un cuadrado de lado 3 cm y dice: «si duplico el lado, el área también se duplica». ¿Es correcta su afirmación?",
+   "fig": "assets/sim/6/6_12.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "Sí: el área pasa de 9 cm² a 18 cm²",
+     "w": "supuso que el área es proporcional al lado"
+    },
+    {
+     "l": "B",
+     "t": "Sí: el área pasa de 9 cm² a 12 cm²",
+     "w": "sumó 3 al lado"
+    },
+    {
+     "l": "C",
+     "t": "No: el área pasa de 9 cm² a 36 cm², se multiplica por 4",
+     "w": null
+    },
+    {
+     "l": "D",
+     "t": "No: el área se multiplica por 6",
+     "w": "confundió el lado nuevo con el factor"
+    }
+   ],
+   "ok": "C",
+   "lv": 4,
+   "comp": "Razonamiento y argumentación",
+   "ex": "Área nueva = 6² = 36 = 4 × 9."
+  },
+  {
+   "n": 13,
+   "t": "El sólido de la figura está hecho con cubitos iguales. ¿Cuántos cubitos tiene en total?",
+   "fig": "assets/sim/6/6d_iso.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "4",
+     "w": "contó solo las columnas visibles de arriba"
+    },
+    {
+     "l": "B",
+     "t": "5",
+     "w": null
+    },
+    {
+     "l": "C",
+     "t": "3",
+     "w": "contó las caras de la vista frontal"
+    },
+    {
+     "l": "D",
+     "t": "8",
+     "w": "multiplicó 2 × 4"
+    }
+   ],
+   "ok": "B",
+   "lv": 2,
+   "comp": "Comunicación, representación y modelación",
+   "ex": "2 + 1 + 1 + 1 = 5 cubitos."
+  },
+  {
+   "n": 14,
+   "t": "La figura muestra las vistas superior, frontal y lateral de un sólido de cubitos. ¿Cuántos cuadrados forman la vista frontal?",
+   "fig": "assets/sim/6/6d_vistas.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "3",
+     "w": null
+    },
+    {
+     "l": "B",
+     "t": "2",
+     "w": "contó solo las columnas"
+    },
+    {
+     "l": "C",
+     "t": "4",
+     "w": "dio el número de la vista superior"
+    },
+    {
+     "l": "D",
+     "t": "5",
+     "w": "dio el número total de cubitos"
+    }
+   ],
+   "ok": "A",
+   "lv": 3,
+   "comp": "Comunicación, representación y modelación",
+   "ex": "La vista frontal tiene una columna de 2 y otra de 1: 3 cuadrados."
+  },
+  {
+   "n": 15,
+   "t": "Observa los desarrollos A y B. ¿Cuál se puede plegar para formar un cubo?",
+   "fig": "assets/sim/6/6d_nets.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "Solo B: seis cuadrados en fila",
+     "w": "al plegarlo las caras se montan unas sobre otras"
+    },
+    {
+     "l": "B",
+     "t": "A y B por igual",
+     "w": "B no cierra el cuerpo"
+    },
+    {
+     "l": "C",
+     "t": "Ninguno, porque faltan caras",
+     "w": "ambos tienen seis cuadrados"
+    },
+    {
+     "l": "D",
+     "t": "Solo A: la cruz de seis cuadrados",
+     "w": null
+    }
+   ],
+   "ok": "D",
+   "lv": 3,
+   "comp": "Comunicación, representación y modelación",
+   "ex": "La cruz (A) pliega sin superposición; la fila (B) no."
+  },
+  {
+   "n": 16,
+   "t": "Se corta un cilindro con un plano paralelo a sus bases. ¿Qué figura aparece en el corte?",
+   "fig": "assets/sim/6/6d_cilT.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "Un rectángulo",
+     "w": "aparece en el corte longitudinal"
+    },
+    {
+     "l": "B",
+     "t": "Un triángulo",
+     "w": "aparece al cortar un cono por el vértice"
+    },
+    {
+     "l": "C",
+     "t": "Un círculo",
+     "w": null
+    },
+    {
+     "l": "D",
+     "t": "Un cuadrado",
+     "w": "un cilindro no produce cuadrados al cortarse así"
+    }
+   ],
+   "ok": "C",
+   "lv": 2,
+   "comp": "Comunicación, representación y modelación",
+   "ex": "El corte transversal de un cilindro es un círculo igual a la base."
+  },
+  {
+   "n": 17,
+   "t": "Un tanque contiene 3,5 m³ de agua. ¿Cuántos litros son? (1 m³ = 1.000 L)",
+   "fig": "",
+   "o": [
+    {
+     "l": "A",
+     "t": "3.500 L",
+     "w": null
+    },
+    {
+     "l": "B",
+     "t": "350 L",
+     "w": "dividió entre 10 en lugar de multiplicar por 1.000"
+    },
+    {
+     "l": "C",
+     "t": "35 L",
+     "w": "se equivocó en la conversión"
+    },
+    {
+     "l": "D",
+     "t": "35.000 L",
+     "w": "multiplicó por 10.000"
+    }
+   ],
+   "ok": "A",
+   "lv": 2,
+   "comp": "Planteamiento y resolución de problemas",
+   "ex": "3,5 × 1.000 = 3.500 L."
+  },
+  {
+   "n": 18,
+   "t": "La figura en T está formada por dos rectángulos. ¿Cuál es su área?",
+   "fig": "assets/sim/6/7d_T.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "24 m²",
+     "w": "calculó 8 × 3 como si fuera un solo rectángulo"
+    },
+    {
+     "l": "B",
+     "t": "16 m²",
+     "w": "no sumó el rectángulo superior"
+    },
+    {
+     "l": "C",
+     "t": "30 m²",
+     "w": "sumó medidas en lugar de multiplicar"
+    },
+    {
+     "l": "D",
+     "t": "22 m²",
+     "w": null
+    }
+   ],
+   "ok": "D",
+   "lv": 3,
+   "comp": "Planteamiento y resolución de problemas",
+   "ex": "8 × 2 + 2 × 3 = 16 + 6 = 22 m²."
+  },
+  {
+   "n": 19,
+   "t": "Ana dice: «si duplico el largo y el ancho de este rectángulo, su perímetro también se duplica». ¿Es correcta su afirmación?",
+   "fig": "assets/sim/6/6s_rect.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "No: se cuadruplica, de 50 cm a 200 cm",
+     "w": "confundió perímetro con área"
+    },
+    {
+     "l": "B",
+     "t": "Sí: pasa de 50 cm a 100 cm",
+     "w": null
+    },
+    {
+     "l": "C",
+     "t": "No: se triplica, de 50 cm a 150 cm",
+     "w": "sumó el largo original"
+    },
+    {
+     "l": "D",
+     "t": "Sí, pero el área también se duplica",
+     "w": "el área se multiplica por 4"
+    }
+   ],
+   "ok": "B",
+   "lv": 3,
+   "comp": "Razonamiento y argumentación",
+   "ex": "P = 2(15 + 10) = 50; con el doble: 2(30 + 20) = 100."
+  },
+  {
+   "n": 20,
+   "t": "Un estudiante afirma: «todo cuadrilátero con sus cuatro lados iguales es un cuadrado». ¿Cuál figura es un contraejemplo?",
+   "fig": "assets/sim/6/6s_rombo.png",
+   "o": [
+    {
+     "l": "A",
+     "t": "Un rectángulo de 3 cm × 5 cm",
+     "w": "no tiene los cuatro lados iguales"
+    },
+    {
+     "l": "B",
+     "t": "Un cuadrado de 4 cm de lado",
+     "w": "cumple la afirmación, no la refuta"
+    },
+    {
+     "l": "C",
+     "t": "Un rombo de lados 4 cm y ángulos de 60° y 120°",
+     "w": null
+    },
+    {
+     "l": "D",
+     "t": "Un trapecio cualquiera",
+     "w": "no tiene los cuatro lados iguales"
+    }
+   ],
+   "ok": "C",
+   "lv": 4,
+   "comp": "Razonamiento y argumentación",
+   "ex": "El rombo tiene 4 lados iguales y no es cuadrado porque sus ángulos no son rectos."
+  }
+ ]
+}

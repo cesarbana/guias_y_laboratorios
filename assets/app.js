@@ -90,7 +90,9 @@ function panel(g,a){
   if(e.tomos.length)h+=e.tomos.map(function(t){return'<div class="tomo rv" style="--c:'+AREAS[a].c+'">'+BOOK+'<div><h3>'+esc(t.n)+'</h3><small>Todo el grado en un solo documento</small></div><div class="btns">'+btns(t)+'</div></div>'}).join("");
   function ul(list,title){if(!list.length)return"";return'<div class="grp">'+title+'</div><div class="units">'+list.map(function(u){var id=uid(g,a,u),d=ls(id)==="1";
     return'<article class="unit rv'+(d?" done":"")+'" data-id="'+esc(id)+'"><div class="uh"><span class="sym" aria-hidden="true">'+esc(sym(u))+'</span><div><h3>'+esc(u.title)+'</h3><small>'+(u.sim?"Simulacro":"Unidad "+u.n)+' · '+u.files.length+' archivo'+(u.files.length>1?"s":"")+'</small></div><label class="chk"><input type="checkbox" aria-label="Marcar como terminada: '+esc(u.title)+'"'+(d?" checked":"")+'>Lista</label></div><div class="files">'+u.files.map(function(f){return'<div class="frow"><span>'+esc(f.l)+'</span>'+btns(f)+'</div>'}).join("")+'</div></article>'}).join("")+'</div>'}
-  h+=ul(e.units,a==="geo"?"Guías y banco de ejercicios":"Unidades")+ul(e.sims,"Simulacros");
+  h+=ul(e.units,a==="geo"?"Guías y banco de ejercicios":"Unidades");
+  if(a==="geo"&&window.SIMS&&window.SIMS[g])h+='<a class="simban rv" href="#/simulacro/'+g+'"><span class="sb-i">★</span><div><b>Resuelve el simulacro en pantalla</b><small>20 preguntas con corrección inmediata, explicación de cada error y resultado por competencia.</small></div><span class="cta sm">Empezar</span></a>';
+  h+=ul(e.sims,"Simulacros en PDF");
   if(!all.length&&!e.tomos.length)h+='<div class="empty2">Aún no hay materiales para este grado.</div>';
   el.innerHTML=h;reveal(el);
   function prog(){var n=0;all.forEach(function(u){if(ls(uid(g,a,u))==="1")n++});var p=all.length?n/all.length:0,C=2*Math.PI*28;
@@ -99,7 +101,56 @@ function panel(g,a){
   el.querySelectorAll(".unit").forEach(function(u){u.querySelector("input").onchange=function(ev){ls(u.dataset.id,ev.target.checked?"1":null);u.classList.toggle("done",ev.target.checked);prog()}});
   document.getElementById("rs").onclick=function(){all.forEach(function(u){ls(uid(g,a,u),null)});panel(g,a)};
 }
-function route(){var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
+
+/* ===== Simulacro en pantalla ===== */
+var LV=["","Básico","Medio","Alto","Reto"];
+function simulacro(g){
+  var S=window.SIMS&&window.SIMS[g];if(!S){location.hash="#/";return}
+  nav(g);document.title="Simulacro "+g+".° · Guías y laboratorios";
+  var items=S.items,N=items.length,ans=[],mode="practica",i=0,checked=[],bk="mat:sim:"+g+":best";
+  var back="#/grado-"+g+"/geo";
+  function shell(inner){main.innerHTML='<section class="gb" data-a="geo"><div class="wrap gb-in"><div><div class="crumb"><a href="#/">Inicio</a> / <a href="'+back+'">Grado '+g+'.°</a> / Simulacro</div><h1><small>Geometría</small>Simulacro '+g+'.°</h1></div></div><div class="bignum" aria-hidden="true">?</div></section><div class="wrap"><div class="qwrap" id="qw">'+inner+'</div></div>';window.scrollTo(0,0)}
+  function intro(){
+    var best=ls(bk);
+    shell('<div class="qcard"><h2>'+esc(S.titulo)+'</h2><p class="qlead">'+N+' preguntas tipo Saber, con una sola respuesta correcta. Puedes usar lápiz y papel.'+(best?' <b>Tu mejor resultado: '+best+' de '+N+'.</b>':'')+'</p>'+
+    '<div class="modes"><label class="mode"><input type="radio" name="m" value="practica" checked><span><b>Práctica</b>Te digo si acertaste y por qué, pregunta por pregunta.</span></label>'+
+    '<label class="mode"><input type="radio" name="m" value="examen"><span><b>Examen</b>Ves el resultado completo al final, como en la prueba real.</span></label></div>'+
+    '<button class="cta" id="go" type="button">Empezar '+ARROW+'</button></div>');
+    document.getElementById("go").onclick=function(){mode=document.querySelector('input[name=m]:checked').value;ans=[];checked=[];i=0;ask()};
+  }
+  function ask(){
+    var it=items[i],locked=mode==="practica"&&checked[i];
+    var h='<div class="qtop"><span>Pregunta <b>'+(i+1)+'</b> de '+N+'</span><div class="qbar"><i style="width:'+(100*(i+(locked?1:0))/N)+'%"></i></div><span class="chips"><em>'+LV[it.lv]+'</em></span></div>'+
+     '<div class="qcard"><div class="qcomp">'+esc(it.comp)+'</div><h2 class="qt">'+esc(it.t)+'</h2>'+(it.fig?'<img class="qfig" src="'+it.fig+'" alt="Figura de la pregunta '+(i+1)+'">':'')+'<div class="opts" role="radiogroup">'+
+     it.o.map(function(o){var cls="opt";if(ans[i]===o.l)cls+=" sel";if(locked){if(o.l===it.ok)cls+=" ok";else if(ans[i]===o.l)cls+=" bad"}
+       return'<button type="button" role="radio" aria-checked="'+(ans[i]===o.l)+'" class="'+cls+'" data-l="'+o.l+'"'+(locked?" disabled":"")+'><b>'+o.l+'</b><span>'+esc(o.t)+'</span></button>'}).join("")+'</div>';
+    if(locked){var okk=ans[i]===it.ok,chosen=it.o.filter(function(o){return o.l===ans[i]})[0];
+      h+='<div class="fb '+(okk?"good":"nope")+'"><b>'+(okk?"¡Correcto!":"No es esa.")+'</b> '+(okk?"":'Elegiste <b>'+ans[i]+'</b>'+(chosen&&chosen.w?': '+esc(chosen.w)+'.':'.')+' La correcta es <b>'+it.ok+'</b>. ')+esc(it.ex)+'</div>'}
+    h+='<div class="qnav">'+(mode==="examen"&&i>0?'<button class="ghost" id="pv" type="button">← Anterior</button>':'<span></span>');
+    if(mode==="practica"&&!locked)h+='<button class="cta" id="ck" type="button"'+(ans[i]?'':' disabled')+'>Comprobar</button>';
+    else h+='<button class="cta" id="nx" type="button"'+(mode==="examen"&&!ans[i]&&false?' disabled':'')+'>'+(i===N-1?'Ver resultado':'Siguiente')+' '+ARROW+'</button>';
+    h+='</div></div>';
+    document.getElementById("qw")?document.getElementById("qw").innerHTML=h:shell(h);
+    document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){ans[i]=b.dataset.l;ask()}});
+    var ck=document.getElementById("ck");if(ck)ck.onclick=function(){checked[i]=1;ask()};
+    var nx=document.getElementById("nx");if(nx)nx.onclick=function(){if(i<N-1){i++;ask()}else{var miss=0;for(var k=0;k<N;k++)if(!ans[k])miss++;if(miss&&!confirm("Te faltan "+miss+" preguntas sin responder. ¿Ver el resultado de todas formas?"))return;result()}};
+    var pv=document.getElementById("pv");if(pv)pv.onclick=function(){i--;ask()};
+  }
+  function result(){
+    var ok=0,byC={},byL={};items.forEach(function(it,k){var r=ans[k]===it.ok;if(r)ok++;[[byC,it.comp],[byL,LV[it.lv]]].forEach(function(p){var o=p[0][p[1]]=p[0][p[1]]||{a:0,t:0};o.t++;if(r)o.a++})});
+    var pct=Math.round(100*ok/N),C=2*Math.PI*52,best=+(ls(bk)||0);if(ok>best)ls(bk,String(ok));
+    var msg=pct>=80?"¡Excelente! Dominas muy bien estos temas.":pct>=60?"Vas bien. Repasa las preguntas que fallaste.":pct>=40?"Hay temas por reforzar. Vuelve a las guías y practica.":"Necesitas repasar. Empieza por las guías y vuelve a intentarlo.";
+    function bars(o){return Object.keys(o).map(function(k){var v=o[k],p=Math.round(100*v.a/v.t);return'<div class="brow"><span>'+esc(k)+'</span><div class="bt"><i style="width:'+p+'%"></i></div><b>'+v.a+'/'+v.t+'</b></div>'}).join("")}
+    var rev=items.map(function(it,k){var r=ans[k]===it.ok,ch=it.o.filter(function(o){return o.l===ans[k]})[0];
+      return'<details class="rv2 '+(r?"g":"b")+'"><summary><span>'+(r?"✓":"✗")+'</span>Pregunta '+(k+1)+' · '+esc(it.t.length>70?it.t.slice(0,70)+"…":it.t)+'</summary><div>'+(it.fig?'<img class="qfig" src="'+it.fig+'" alt="">':'')+'<p>'+esc(it.t)+'</p><p>Tu respuesta: <b>'+(ans[k]||"sin responder")+'</b>'+(ch?' · '+esc(ch.t):'')+'</p>'+(r?'':'<p>Correcta: <b>'+it.ok+'</b> · '+esc(it.o.filter(function(o){return o.l===it.ok})[0].t)+(ch&&ch.w?'<br><i>Error frecuente: '+esc(ch.w)+'.</i>':'')+'</p>')+'<p class="ex">'+esc(it.ex)+'</p></div></details>'}).join("");
+    var h='<div class="qcard res"><div class="score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-ok/N)+'"/></svg><div><b>'+ok+'<small>/'+N+'</small></b><span>'+pct+'%</span></div></div><div><h2>'+msg+'</h2><p class="qlead">Mejor resultado: '+Math.max(ok,best)+' de '+N+'.</p><div class="qnav" style="justify-content:flex-start;gap:10px"><button class="cta" id="re" type="button">Intentar de nuevo</button><a class="ghost" href="'+back+'">Volver a las guías</a></div></div></div>'+
+      '<div class="qcard"><h3 class="gt">Por competencia</h3>'+bars(byC)+'<h3 class="gt">Por nivel de dificultad</h3>'+bars(byL)+'</div><h3 class="gt pad">Revisa tus respuestas</h3>'+rev;
+    document.getElementById("qw").innerHTML=h;window.scrollTo(0,0);document.getElementById("re").onclick=intro;
+  }
+  intro();
+}
+
+function route(){var s=location.hash.match(/^#\/simulacro\/(\d+)/);if(s){simulacro(s[1]);return}var m=location.hash.match(/^#\/grado-(\d+)(?:\/(\w+))?/);if(m)grade(m[1],m[2]||"mat");else home();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 var th=document.getElementById("theme");
 var cur=ls("mat:theme");if(cur)document.documentElement.setAttribute("data-theme",cur);
