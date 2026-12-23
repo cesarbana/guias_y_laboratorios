@@ -23,3 +23,5 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - Ahora hay 42 laboratorios en total (7 por grado).
 - **Banco ampliado** (`assets/practica2.js`–`practica4.js`): problemas contextualizados y de varios pasos (niveles 1–4) para Matemáticas y Estadística 6.°–11.°; algunos incluyen tablas de datos.
 - **Simulacro en pantalla de Matemáticas y Estadística** (`#/simulacro/N/mat` y `#/simulacro/N/est`): 20 problemas de dificultad creciente, nuevos cada vez; resultado por competencia y nivel, con el tiempo empleado.
+- **Simulacro de versión fija** (`#/simulacro/N/area/fijo`): semilla fija, siempre las mismas 20 preguntas; sirve para aplicar la misma prueba a todo el curso y comparar.
+- `assets/practica5.js`: preguntas de nivel básico para 9.°–11.° y el generador de la versión fija.
