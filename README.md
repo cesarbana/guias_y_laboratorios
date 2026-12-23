@@ -90,3 +90,8 @@ Los botones abren archivos de Google Drive. Para que cualquier estudiante pueda 
 - `assets/pasos2.js`: segundo ejemplo resuelto («Otro ejemplo resuelto») en las 69 unidades de Geometría y Estadística.
 - Panel docente: botón para **borrar los datos de un estudiante** (doble confirmación; función `gl_borrar`, protegida con la clave y el bloqueo por intentos).
 - Página `#/ayuda`: guía corta de uso para estudiantes y docentes, enlazada en la barra de navegación.
+
+## Novena tanda
+- `assets/practica10.js`: 24 plantillas más de Estadística (4 por grado).
+- `assets/pasos2.js`: ahora incluye también las 66 unidades de Matemáticas; las 135 unidades del sitio tienen «Otro ejemplo resuelto».
+- `assets/practica11.js`: 24 plantillas más de Geometría. Totales verificados: Matemáticas 109, Estadística 136 y Geometría 96 plantillas (341 en total).

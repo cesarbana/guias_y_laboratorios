@@ -1,4 +1,4 @@
-/* Segundo ejemplo resuelto para las unidades de Geometría y Estadística. */
+/* Segundo ejemplo resuelto para todas las unidades (Matemáticas, Estadística y Geometría). */
 window.PASOS2={
 "6|geo|Ángulos y rectas": {
 "p": "Dos ángulos son suplementarios y uno mide 65°. ¿Cuánto mide el otro?",
@@ -620,5 +620,599 @@ window.PASOS2={
 "Correlación no implica causalidad."
 ],
 "r": "No: hay una causa común"
+},
+"6|mat|Lógica y conjuntos": {
+"p": "Si A = {1, 3, 5, 7} y B = {3, 4, 5}, halla A ∪ B y A − B.",
+"s": [
+"Unión: todos los elementos sin repetir: 1, 3, 4, 5, 7.",
+"Diferencia A − B: los de A que no están en B.",
+"Quita el 3 y el 5 de A."
+],
+"r": "A ∪ B = {1, 3, 4, 5, 7}; A − B = {1, 7}"
+},
+"6|mat|Sistemas de numeración": {
+"p": "Escribe 49 en números romanos.",
+"s": [
+"Descompón: 49 = 40 + 9.",
+"40 = XL y 9 = IX.",
+"Une los dos grupos."
+],
+"r": "XLIX"
+},
+"6|mat|Números naturales": {
+"p": "Un bus lleva 45 pasajeros. Bajan 18 y suben 27. ¿Cuántos van ahora?",
+"s": [
+"Parte de 45.",
+"Restan los que bajan: 45 − 18 = 27.",
+"Suman los que suben: 27 + 27 = 54."
+],
+"r": "54 pasajeros"
+},
+"6|mat|Potenciación y radicación": {
+"p": "Calcula 3⁴ y √81.",
+"s": [
+"3⁴ = 3 × 3 × 3 × 3.",
+"3 × 3 = 9 y 9 × 9 = 81.",
+"√81 es el número que al cuadrado da 81: 9."
+],
+"r": "3⁴ = 81 y √81 = 9"
+},
+"6|mat|Teoría de números": {
+"p": "Halla el mcm de 4 y 6.",
+"s": [
+"Múltiplos de 4: 4, 8, 12, 16…",
+"Múltiplos de 6: 6, 12, 18…",
+"El primero que coincide es 12."
+],
+"r": "12"
+},
+"6|mat|Fraccionarios": {
+"p": "Simplifica 18/24.",
+"s": [
+"El MCD de 18 y 24 es 6.",
+"18 ÷ 6 = 3 y 24 ÷ 6 = 4.",
+"Queda 3/4."
+],
+"r": "3/4"
+},
+"6|mat|Operaciones con fracciones": {
+"p": "Calcula 3/4 − 1/6.",
+"s": [
+"El mcm de 4 y 6 es 12.",
+"3/4 = 9/12 y 1/6 = 2/12.",
+"9/12 − 2/12 = 7/12."
+],
+"r": "7/12"
+},
+"6|mat|Decimales": {
+"p": "Calcula 4,8 ÷ 0,6.",
+"s": [
+"Multiplica ambos por 10: 48 ÷ 6.",
+"48 ÷ 6 = 8.",
+"Comprueba: 0,6 × 8 = 4,8."
+],
+"r": "8"
+},
+"6|mat|Números enteros": {
+"p": "Calcula (−6) − (−9) + 2.",
+"s": [
+"Restar un negativo es sumar: −6 + 9 = 3.",
+"Ahora suma 3 + 2.",
+"Resultado."
+],
+"r": "5"
+},
+"6|mat|Pensamiento variacional": {
+"p": "Halla el término 10 de la sucesión 2, 5, 8, 11, …",
+"s": [
+"La diferencia es 3, así que la regla es 3n − 1.",
+"Comprueba con n = 1: 3 − 1 = 2.",
+"Para n = 10: 3 × 10 − 1 = 29."
+],
+"r": "29"
+},
+"7|mat|Números enteros": {
+"p": "Calcula |−8| + |5| − |−3|.",
+"s": [
+"Valores absolutos: 8, 5 y 3.",
+"8 + 5 = 13.",
+"13 − 3 = 10."
+],
+"r": "10"
+},
+"7|mat|Operaciones con enteros": {
+"p": "Calcula (−2)³ + 5 · (−1).",
+"s": [
+"(−2)³ = −8.",
+"5 · (−1) = −5.",
+"−8 + (−5) = −13."
+],
+"r": "−13"
+},
+"7|mat|Potenciación y radicación": {
+"p": "Simplifica (3²)³ ÷ 3⁴.",
+"s": [
+"Potencia de potencia: (3²)³ = 3⁶.",
+"División de potencias de igual base: 3⁶ ÷ 3⁴ = 3².",
+"3² = 9."
+],
+"r": "9"
+},
+"7|mat|Potenciación y radicación de racionales": {
+"p": "Calcula √(9/16).",
+"s": [
+"La raíz de una fracción es la raíz de cada término.",
+"√9 = 3 y √16 = 4.",
+"Queda 3/4."
+],
+"r": "3/4"
+},
+"7|mat|Razones y proporciones": {
+"p": "Halla x en 5/8 = x/40.",
+"s": [
+"Producto cruzado: 8 · x = 5 · 40.",
+"8x = 200.",
+"x = 200 ÷ 8 = 25."
+],
+"r": "x = 25"
+},
+"7|mat|Proporcionalidad": {
+"p": "Tres obreros terminan una obra en 12 días. ¿Cuántos días tardan 4 obreros?",
+"s": [
+"Más obreros, menos días: proporcionalidad inversa.",
+"La constante es 3 × 12 = 36.",
+"36 ÷ 4 = 9."
+],
+"r": "9 días"
+},
+"7|mat|Aplicaciones": {
+"p": "Un artículo de $80 000 sube 15 %. ¿Cuál es su nuevo precio?",
+"s": [
+"El 15 % de 80 000 es 12 000.",
+"Suma el aumento: 80 000 + 12 000.",
+"Resultado."
+],
+"r": "$92 000"
+},
+"7|mat|Lenguaje algebraico": {
+"p": "Escribe «la suma de un número y su doble» y evalúala para x = 5.",
+"s": [
+"El número es x y su doble es 2x.",
+"Suma: x + 2x = 3x.",
+"Para x = 5: 3 × 5 = 15."
+],
+"r": "3x; vale 15"
+},
+"8|mat|Números irracionales": {
+"p": "¿Son racionales o irracionales √16 y √17?",
+"s": [
+"√16 = 4 es exacta: es racional.",
+"√17 no es cuadrado perfecto.",
+"Su decimal no termina ni se repite: es irracional."
+],
+"r": "√16 racional; √17 irracional"
+},
+"8|mat|Números reales": {
+"p": "Ordena de menor a mayor √2, 1,5 y 1,3.",
+"s": [
+"√2 ≈ 1,414.",
+"Compara: 1,3 < 1,414 < 1,5.",
+"Escribe el orden."
+],
+"r": "1,3 < √2 < 1,5"
+},
+"8|mat|Potenciación y radicación": {
+"p": "Simplifica √12.",
+"s": [
+"Descompón: 12 = 4 · 3.",
+"√(4 · 3) = √4 · √3.",
+"√4 = 2."
+],
+"r": "2√3"
+},
+"8|mat|Lenguaje algebraico": {
+"p": "Evalúa 2a² − 3b para a = 3 y b = 4.",
+"s": [
+"Sustituye: 2 · 3² − 3 · 4.",
+"3² = 9, así que 2 · 9 = 18 y 3 · 4 = 12.",
+"18 − 12 = 6."
+],
+"r": "6"
+},
+"8|mat|Polinomios": {
+"p": "Ordena P(x) = 3x − x³ + 5 y evalúalo en x = 2.",
+"s": [
+"Orden decreciente: −x³ + 3x + 5.",
+"Sustituye x = 2: −8 + 6 + 5.",
+"Resultado."
+],
+"r": "P(2) = 3"
+},
+"8|mat|Operaciones con polinomios": {
+"p": "Multiplica (x + 2)(x − 3).",
+"s": [
+"Distribuye: x · x + x · (−3) + 2 · x + 2 · (−3).",
+"x² − 3x + 2x − 6.",
+"Reduce los términos semejantes."
+],
+"r": "x² − x − 6"
+},
+"8|mat|Productos y cocientes notables": {
+"p": "Desarrolla (3x − 2)².",
+"s": [
+"Cuadrado de una diferencia: a² − 2ab + b².",
+"Con a = 3x y b = 2: 9x² − 2 · 3x · 2 + 4.",
+"Resultado."
+],
+"r": "9x² − 12x + 4"
+},
+"8|mat|Factorización": {
+"p": "Factoriza 6x² + 9x.",
+"s": [
+"Factor común numérico: 3.",
+"Factor común literal: x.",
+"Extrae 3x de cada término."
+],
+"r": "3x(2x + 3)"
+},
+"8|mat|Fracciones algebraicas": {
+"p": "Multiplica (x/3) · (6/x²).",
+"s": [
+"Multiplica numeradores y denominadores: 6x / 3x².",
+"Simplifica 6/3 = 2.",
+"x/x² = 1/x."
+],
+"r": "2/x"
+},
+"8|mat|Ecuaciones e inecuaciones lineales": {
+"p": "Resuelve 2(x − 3) = 10.",
+"s": [
+"Distribuye: 2x − 6 = 10.",
+"Suma 6 a ambos lados: 2x = 16.",
+"x = 8."
+],
+"r": "x = 8"
+},
+"8|mat|Introducción a la función lineal": {
+"p": "Escribe la ecuación de la recta con pendiente 3 y corte con el eje y en −2.",
+"s": [
+"Forma pendiente-intercepto: y = mx + b.",
+"m = 3 y b = −2.",
+"Sustituye."
+],
+"r": "y = 3x − 2"
+},
+"9|mat|Números reales": {
+"p": "Resuelve |x − 2| < 3.",
+"s": [
+"Equivale a −3 < x − 2 < 3.",
+"Suma 2 en los tres miembros.",
+"−1 < x < 5."
+],
+"r": "(−1, 5)"
+},
+"9|mat|Potenciación, radicación y notación científica": {
+"p": "Calcula (2 × 10⁴)(3 × 10³).",
+"s": [
+"Multiplica los coeficientes: 2 × 3 = 6.",
+"Suma los exponentes: 10⁴ · 10³ = 10⁷.",
+"Junta ambas partes."
+],
+"r": "6 × 10⁷"
+},
+"9|mat|Polinomios y fracciones algebraicas": {
+"p": "Simplifica (x² − 4)/(x² + 2x).",
+"s": [
+"Factoriza: (x − 2)(x + 2) / x(x + 2).",
+"Cancela el factor común (x + 2).",
+"Queda (x − 2)/x."
+],
+"r": "(x − 2)/x"
+},
+"9|mat|Factorización (10 casos)": {
+"p": "Factoriza 2x² − 8.",
+"s": [
+"Factor común: 2(x² − 4).",
+"x² − 4 es una diferencia de cuadrados.",
+"2(x − 2)(x + 2)."
+],
+"r": "2(x − 2)(x + 2)"
+},
+"9|mat|Función lineal": {
+"p": "Halla la ecuación de la recta que pasa por (1, 3) y (2, 5).",
+"s": [
+"Pendiente: m = (5 − 3) ÷ (2 − 1) = 2.",
+"Punto-pendiente: y − 3 = 2(x − 1).",
+"Despeja: y = 2x + 1."
+],
+"r": "y = 2x + 1"
+},
+"9|mat|Gráfica de la función lineal": {
+"p": "Halla los cortes de y = 2x − 6 con los ejes.",
+"s": [
+"Eje y: x = 0, entonces y = −6.",
+"Eje x: y = 0, entonces 2x − 6 = 0 y x = 3.",
+"Une los puntos para graficar."
+],
+"r": "(0, −6) y (3, 0)"
+},
+"9|mat|Sistemas de ecuaciones: métodos y 3×3": {
+"p": "Resuelve 2x + y = 8 y x − y = 1 por reducción.",
+"s": [
+"Suma las ecuaciones: 3x = 9.",
+"x = 3.",
+"Sustituye en x − y = 1: y = 2."
+],
+"r": "x = 3, y = 2"
+},
+"9|mat|Determinantes: sistemas 2×2 y 3×3 (Cramer)": {
+"p": "Resuelve 2x + y = 7 y x − y = 2 con Cramer.",
+"s": [
+"Δ = 2(−1) − 1(1) = −3.",
+"Δx = 7(−1) − 1(2) = −9, entonces x = −9 ÷ −3 = 3.",
+"Δy = 2(2) − 7(1) = −3, entonces y = 1."
+],
+"r": "x = 3, y = 1"
+},
+"9|mat|Aplicaciones de los sistemas 2×2": {
+"p": "La suma de dos números es 20 y su diferencia es 4. ¿Cuáles son?",
+"s": [
+"Plantea x + y = 20 y x − y = 4.",
+"Suma: 2x = 24, entonces x = 12.",
+"y = 20 − 12 = 8."
+],
+"r": "12 y 8"
+},
+"9|mat|Ecuaciones cuadráticas": {
+"p": "Resuelve x² + 2x − 8 = 0.",
+"s": [
+"Busca dos números que multipliquen −8 y sumen 2: 4 y −2.",
+"Factoriza: (x + 4)(x − 2) = 0.",
+"Cada factor igual a cero."
+],
+"r": "x = −4 o x = 2"
+},
+"9|mat|Función cuadrática": {
+"p": "¿Cuántas raíces reales tiene y = x² − 6x + 9?",
+"s": [
+"Discriminante: Δ = b² − 4ac = 36 − 36.",
+"Δ = 0.",
+"Hay una raíz doble: x = 3."
+],
+"r": "Una raíz real doble (x = 3)"
+},
+"9|mat|Números complejos": {
+"p": "Calcula (3 + 2i) + (1 − 5i) y el módulo de 3 + 4i.",
+"s": [
+"Suma las partes reales: 3 + 1 = 4.",
+"Suma las imaginarias: 2i − 5i = −3i.",
+"Módulo: |3 + 4i| = √(9 + 16) = 5."
+],
+"r": "4 − 3i; módulo 5"
+},
+"9|mat|Logaritmos y funciones exponencial y logarítmica": {
+"p": "Calcula log₂ 8 + log 100.",
+"s": [
+"log₂ 8 = 3 porque 2³ = 8.",
+"log 100 = 2 porque 10² = 100.",
+"Suma 3 + 2."
+],
+"r": "5"
+},
+"9|mat|Sucesiones y progresiones": {
+"p": "Halla la suma de los 5 primeros términos de la progresión 2, 4, 6, …",
+"s": [
+"a₅ = 2 + 4 · 2 = 10.",
+"S = n(a₁ + aₙ) ÷ 2 = 5(2 + 10) ÷ 2.",
+"= 30."
+],
+"r": "30"
+},
+"10|mat|Ángulos, radianes y círculo unitario": {
+"p": "Convierte 5π/6 rad a grados.",
+"s": [
+"Multiplica por 180/π.",
+"(5π/6)(180/π) = 5 · 30.",
+"Resultado."
+],
+"r": "150°"
+},
+"10|mat|Teorema de Pitágoras y aplicaciones": {
+"p": "¿Es rectángulo un triángulo de lados 9, 12 y 15?",
+"s": [
+"La hipotenusa candidata es el lado mayor: 15.",
+"9² + 12² = 81 + 144 = 225.",
+"15² = 225: se cumple Pitágoras."
+],
+"r": "Sí, es rectángulo"
+},
+"10|mat|Razones trigonométricas": {
+"p": "Si tan θ = 4/3 y θ es agudo, halla sen θ y cos θ.",
+"s": [
+"Cateto opuesto 4 y adyacente 3.",
+"Hipotenusa: √(16 + 9) = 5.",
+"sen θ = 4/5 y cos θ = 3/5."
+],
+"r": "sen θ = 4/5; cos θ = 3/5"
+},
+"10|mat|Funciones trigonométricas y gráficas": {
+"p": "Halla el periodo y el desfase de y = cos(x − π/2).",
+"s": [
+"La forma es cos(x − c).",
+"El periodo sigue siendo 2π.",
+"El desfase es c = π/2 hacia la derecha."
+],
+"r": "Periodo 2π; desfase π/2"
+},
+"10|mat|Funciones trigonométricas inversas": {
+"p": "Calcula arccos(0) en grados.",
+"s": [
+"Busca el ángulo cuyo coseno vale 0.",
+"cos 90° = 0.",
+"El resultado está entre 0° y 180°."
+],
+"r": "90° (π/2 rad)"
+},
+"10|mat|Identidades trigonométricas básicas": {
+"p": "Simplifica (sen θ ÷ cos θ) · cos θ.",
+"s": [
+"sen θ ÷ cos θ = tan θ.",
+"tan θ · cos θ = (sen θ ÷ cos θ) · cos θ.",
+"Se cancela cos θ."
+],
+"r": "sen θ"
+},
+"10|mat|Suma, resta y ángulo doble": {
+"p": "Si cos θ = 4/5 y θ es agudo, halla sen 2θ.",
+"s": [
+"sen θ = 3/5 (terna 3, 4, 5).",
+"sen 2θ = 2 sen θ cos θ.",
+"2 · 3/5 · 4/5 = 24/25."
+],
+"r": "24/25"
+},
+"10|mat|Ecuaciones trigonométricas": {
+"p": "Resuelve cos x = 1/2 para x entre 0° y 360°.",
+"s": [
+"cos 60° = 1/2.",
+"El coseno es positivo en los cuadrantes I y IV.",
+"Segunda solución: 360° − 60°."
+],
+"r": "x = 60° y x = 300°"
+},
+"10|mat|Teorema del seno y del coseno": {
+"p": "En un triángulo A = 40°, B = 60° y a = 10. Halla b. (sen 40° ≈ 0,643; sen 60° ≈ 0,866)",
+"s": [
+"Ley del seno: a ÷ sen A = b ÷ sen B.",
+"b = 10 · sen 60° ÷ sen 40°.",
+"b ≈ 10 × 0,866 ÷ 0,643 ≈ 13,5."
+],
+"r": "≈ 13,5"
+},
+"10|mat|Aplicaciones de la trigonometría": {
+"p": "Desde un faro de 50 m de altura el ángulo de depresión a un barco es 30°. ¿A qué distancia horizontal está? (tan 30° ≈ 0,577)",
+"s": [
+"El ángulo de depresión es igual al de elevación desde el barco: 30°.",
+"tan 30° = 50 ÷ d, entonces d = 50 ÷ tan 30°.",
+"d ≈ 50 ÷ 0,577 ≈ 86,6."
+],
+"r": "≈ 86,6 m"
+},
+"10|mat|Vectores en el plano": {
+"p": "Halla el producto punto de u = (2, 3) y v = (4, −1).",
+"s": [
+"u · v = u₁v₁ + u₂v₂.",
+"2 · 4 + 3 · (−1).",
+"8 − 3 = 5."
+],
+"r": "5"
+},
+"11|mat|Números en la vida real": {
+"p": "El precio sin IVA es $50 000. ¿Cuánto cuesta con IVA del 19 %?",
+"s": [
+"El IVA es el 19 % de 50 000 = 9 500.",
+"Suma al precio: 50 000 + 9 500.",
+"Resultado."
+],
+"r": "$59 500"
+},
+"11|mat|Del problema a la ecuación": {
+"p": "Tres cuadernos y una regla cuestan $14 000 y la regla vale $2 000. ¿Cuánto cuesta cada cuaderno?",
+"s": [
+"Ecuación: 3c + 2 000 = 14 000.",
+"3c = 12 000.",
+"c = 4 000."
+],
+"r": "$4 000"
+},
+"11|mat|Sistemas de ecuaciones": {
+"p": "Resuelve x + y = 10 y 2x − y = 5.",
+"s": [
+"Suma las ecuaciones: 3x = 15.",
+"x = 5.",
+"y = 10 − 5 = 5."
+],
+"r": "x = 5, y = 5"
+},
+"11|mat|Funciones lineales": {
+"p": "Para f(x) = 3x − 4 halla f(5) y la raíz.",
+"s": [
+"f(5) = 3 · 5 − 4 = 11.",
+"Raíz: 3x − 4 = 0.",
+"x = 4/3."
+],
+"r": "f(5) = 11; raíz 4/3"
+},
+"11|mat|Funciones cuadráticas": {
+"p": "Halla el vértice y el máximo de f(x) = −x² + 6x.",
+"s": [
+"x_v = −b ÷ (2a) = −6 ÷ (−2) = 3.",
+"f(3) = −9 + 18 = 9.",
+"Como a < 0, el vértice es un máximo."
+],
+"r": "Vértice (3, 9); máximo 9"
+},
+"11|mat|Exponencial, logaritmos y sucesiones": {
+"p": "Resuelve 3ˣ = 81.",
+"s": [
+"Escribe 81 como potencia de 3: 81 = 3⁴.",
+"3ˣ = 3⁴.",
+"Si las bases son iguales, los exponentes también."
+],
+"r": "x = 4"
+},
+"11|mat|Geometría plana": {
+"p": "Un rectángulo mide 12 cm por 5 cm. Halla perímetro, área y diagonal.",
+"s": [
+"Perímetro: 2(12 + 5) = 34. Área: 12 × 5 = 60.",
+"Diagonal: d² = 12² + 5² = 169.",
+"d = 13."
+],
+"r": "P = 34 cm; A = 60 cm²; d = 13 cm"
+},
+"11|mat|Geometría del espacio": {
+"p": "Halla el volumen de una esfera de radio 6 cm en términos de π.",
+"s": [
+"V = (4/3) · π · r³.",
+"r³ = 216 y (4/3) × 216 = 288.",
+"V = 288π."
+],
+"r": "288π cm³"
+},
+"11|mat|Trigonometría analítica": {
+"p": "Calcula sen 210° con el ángulo de referencia.",
+"s": [
+"210° está en el cuadrante III; la referencia es 210° − 180° = 30°.",
+"sen 30° = 1/2.",
+"En el cuadrante III el seno es negativo."
+],
+"r": "−1/2"
+},
+"11|mat|Gráficas y variación": {
+"p": "En una gráfica velocidad-tiempo la velocidad pasa de 0 a 20 m/s en 5 s. ¿Cuál es la aceleración?",
+"s": [
+"Aceleración = cambio de velocidad ÷ cambio de tiempo.",
+"(20 − 0) ÷ 5.",
+"Resultado."
+],
+"r": "4 m/s²"
+},
+"11|mat|Finanzas y porcentajes": {
+"p": "Un préstamo de $2 000 000 tiene interés simple del 1,5 % mensual durante 6 meses. ¿Cuánto son los intereses?",
+"s": [
+"Fórmula: I = C · i · t.",
+"2 000 000 × 0,015 × 6.",
+"= 180 000."
+],
+"r": "$180 000"
+},
+"11|mat|Razonamiento y patrones": {
+"p": "Halla el término 20 de la sucesión 5, 9, 13, 17, …",
+"s": [
+"La diferencia es 4: regla 4n + 1 (con n = 1 da 5).",
+"Para n = 20: 4 · 20 + 1.",
+"Resultado."
+],
+"r": "81"
 }
 };
